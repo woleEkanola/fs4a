@@ -1,0 +1,26 @@
+[
+  {
+    "name": "super-admin",
+    "built_in": true
+  },
+  {
+    "name": "school-owner",
+    "built_in": true
+  },
+  {
+    "name": "teacher",
+    "built_in": true
+  },
+  {
+    "name": "parent",
+    "built_in": true
+  },
+  {
+    "name": "student",
+    "built_in": true
+  },
+  {
+    "name": "default",
+    "built_in": true
+  }
+]

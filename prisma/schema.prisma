@@ -82,3 +82,74 @@ model PermissionRole {
   @@unique([permission_name, role_name], name: "unique_permission_role")
   @@map(name: "permission_role")
 }
+
+model Product {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  batch         Batch[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "products")
+}
+
+model Batch {
+  id            String    @id @default(uuid())
+  name          String    @unique
+  description   String?
+  product_id    String
+  product       Product @relation(fields: [product_id], references: [id])
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "batches")
+}
+
+model Test {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  comment       String?
+  lines          Line[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "tests")
+}
+
+model Line {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  value         Int
+  test_id       String
+  tests         Test @relation(fields: [test_id], references: [id])
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "lines")
+}
+
+model Result {
+  id            String    @id @default(uuid())
+  test_id       String
+  line_id       String
+  batch_id      String
+  value         Int
+  description   String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "results")
+}

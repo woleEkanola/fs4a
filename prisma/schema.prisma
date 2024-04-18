@@ -1,0 +1,155 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  active        Boolean   @default(true)
+  email         String    @unique
+  username      String?   @unique
+  name          String
+  password      String
+  date_of_birth DateTime?
+  claims        Claim[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@unique([email, username], name: "unique_login_credentials")
+  @@index([deleted_at, active])
+  @@map(name: "users")
+}
+
+model Claim {
+  id              String      @id @default(uuid())
+  active          Boolean     @default(true)
+  type            String // Possible values: "ROLE", "PERMISSION"
+  user_id         String
+  permission_name String?
+  role_name       String?
+  permission      Permission? @relation(fields: [permission_name], references: [name])
+  role            Role?       @relation(fields: [role_name], references: [name])
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@unique([user_id, role_name], name: "unique_claim_role")
+  @@unique([user_id, permission_name], name: "unique_claim_permission")
+  @@map(name: "claims")
+}
+
+model Permission {
+  name        String           @id
+  active      Boolean
+  module      String
+  action      String
+  resource_id String?
+  roles       PermissionRole[]
+  users       Claim[]
+
+  @@map(name: "permissions")
+}
+
+model Role {
+  name        String           @id
+  active      Boolean          @default(true)
+  built_in    Boolean          @default(false)
+  permissions PermissionRole[]
+  users       Claim[]
+
+  @@map(name: "roles")
+}
+
+model PermissionRole {
+  id              String     @id @default(uuid())
+  active          Boolean
+  role_name       String
+  permission_name String
+  permission      Permission @relation(fields: [permission_name], references: [name])
+  role            Role       @relation(fields: [role_name], references: [name])
+
+  @@unique([permission_name, role_name], name: "unique_permission_role")
+  @@map(name: "permission_role")
+}
+
+model Product {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  batch         Batch[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "products")
+}
+
+model Batch {
+  id            String    @id @default(uuid())
+  name          String    @unique
+  description   String?
+  product_id    String
+  product       Product @relation(fields: [product_id], references: [id])
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "batches")
+}
+
+model Test {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  comment       String?
+  lines          Line[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "tests")
+}
+
+model Line {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  value         Int
+  test_id       String
+  tests         Test @relation(fields: [test_id], references: [id])
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "lines")
+}
+
+model Result {
+  id            String    @id @default(uuid())
+  test_id       String
+  line_id       String
+  batch_id      String
+  value         Int
+  description   String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "results")
+}

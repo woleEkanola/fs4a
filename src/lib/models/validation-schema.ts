@@ -16,6 +16,18 @@ export const testSchema = z.object({
   description: z.string(),
 });
 
+export const resultSchema = z.object({
+  product_id: z.string(),
+  test_id: z.string(),
+  lines: z.array(
+    z.object({
+      line_id: z.string(),
+      value: z.coerce.number().min(0),
+      comment: z.string().optional(),
+    })
+  ),
+});
+
 export const lineSchema = z.object({
   name: z.string(),
   test_id: z.string(),

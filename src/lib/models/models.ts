@@ -51,7 +51,7 @@ export interface ILine extends IBase {
 export interface IResult extends IBase {
   test_id: string;
   line_id: string;
-  batch_id: string;
-  value: string;
-  description: string;
+  product_id: string;
+  value: number;
+  comment?: string;
 }

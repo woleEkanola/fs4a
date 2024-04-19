@@ -4,7 +4,7 @@ import { testSchema } from "@/lib/models/validation-schema";
 
 export async function GET () {
   try {
-    const tests = await prisma.test.findMany({ where: { deleted_at: null } });
+    const tests = await prisma.test.findMany({ where: { deleted_at: null }, include: { lines: true } });
 
     return NextResponse.json(tests);
   } catch (error) {

@@ -115,7 +115,7 @@ model Test {
   name          String
   description   String?
   comment       String?
-  lines          Line[]
+  lines         Line[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?
@@ -128,7 +128,7 @@ model Line {
   id            String    @id @default(uuid())
   name          String
   description   String?
-  value         Int
+  value         Int?
   test_id       String
   tests         Test @relation(fields: [test_id], references: [id])
   created_at    DateTime  @default(now())
@@ -143,9 +143,9 @@ model Result {
   id            String    @id @default(uuid())
   test_id       String
   line_id       String
-  batch_id      String
+  product_id    String
   value         Int
-  description   String?
+  comment       String?
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?

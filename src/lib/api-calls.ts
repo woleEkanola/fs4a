@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { IApiError, IApiResponse, IBatch, ILine, IProduct, ITest, IValidationError } from "./models/models";
-import { batchSchema, lineSchema, productSchema, testSchema, updateBatchSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { IApiError, IApiResponse, IBatch, ILine, IProduct, IResult, ITest, IValidationError } from "./models/models";
+import { batchSchema, lineSchema, productSchema, resultSchema, testSchema, updateBatchSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 
 async function handleValidationResponse (response: Response) {
   const issues = await response.json() as IValidationError[];
@@ -137,4 +137,26 @@ export const deleteLine = async (id: string): Promise<IApiResponse<ILine>> => {
     method: "DELETE",
     headers: { "contentType": "application/json" },
   }));
+};
+
+export const getResults = async (): Promise<IApiResponse<IResult[]>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result", { method: "GET" }));
+};
+
+export const createResult = async (input: z.infer<typeof resultSchema>): Promise<IApiResponse<IResult>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result", {
+    method: "POST",
+    body: JSON.stringify(input),
+  }));
+};
+
+export const deleteResult = async (id: string): Promise<IApiResponse<IResult>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result/" + id, {
+    method: "DELETE",
+    headers: { "contentType": "application/json" },
+  }));
+};
+
+export const getSingleResult = async (id: string): Promise<IApiResponse<IResult>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result/" + id, { method: "POST" }));
 };

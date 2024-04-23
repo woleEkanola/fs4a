@@ -88,6 +88,7 @@ model Product {
   name          String
   description   String?
   batch         Batch[]
+  result        Result[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?
@@ -101,6 +102,7 @@ model Batch {
   name          String    @unique
   description   String?
   product_id    String
+  latest        Boolean  @default(false)
   product       Product @relation(fields: [product_id], references: [id])
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
@@ -116,6 +118,7 @@ model Test {
   description   String?
   comment       String?
   lines         Line[]
+  result        Result[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?
@@ -130,7 +133,8 @@ model Line {
   description   String?
   value         Int?
   test_id       String
-  tests         Test @relation(fields: [test_id], references: [id])
+  tests         Test      @relation(fields: [test_id], references: [id])
+  result        Result[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?
@@ -142,8 +146,11 @@ model Line {
 model Result {
   id            String    @id @default(uuid())
   test_id       String
+  test          Test    @relation(fields: [test_id], references: [id])
   line_id       String
+  line          Line      @relation(fields: [line_id], references: [id])
   product_id    String
+  product       Product  @relation(fields: [product_id], references: [id])
   value         Int
   comment       String?
   created_at    DateTime  @default(now())

@@ -58,3 +58,8 @@ export const updateTestSchema = z.object({
     .optional(),
   description: z.string().optional(),
 });
+
+export const latestBatchSchema = z.object({
+  latest: z.boolean(),
+  product_id: z.string()
+});

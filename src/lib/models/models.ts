@@ -27,6 +27,7 @@ export interface IBatch extends IBase {
   name: string;
   description: string;
   product_id: string;
+  latest?: boolean;
 }
 
 export interface IProduct extends IBase {
@@ -51,6 +52,9 @@ export interface ILine extends IBase {
 export interface IResult extends IBase {
   test_id: string;
   line_id: string;
+  product: IProduct;
+  test: ITest;
+  line: ILine;
   product_id: string;
   value: number;
   comment?: string;

@@ -4,7 +4,7 @@ import { batchSchema } from "@/lib/models/validation-schema";
 
 export async function GET () {
   try {
-    const products = await prisma.batch.findMany({ where: { deleted_at: null } });
+    const products = await prisma.batch.findMany({ where: { deleted_at: null }, orderBy: { updated_at: 'desc' } });
 
     return NextResponse.json(products);
   } catch (error) {

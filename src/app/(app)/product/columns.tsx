@@ -35,6 +35,8 @@ import { deleteProduct } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
+import Link from "next/link";
+import NewBatchForm from "@/components/NewBatchForm";
 
 export type ProductProps = {
   name: string;
@@ -166,9 +168,38 @@ export const columns: ColumnDef<IProduct>[] = [
                 <HandleDelete product={product} />
               </DropdownMenuItem>
               <DropdownMenuSeparator />
+
+              <DropdownMenuItem asChild>
+                <Sheet>
+                  <SheetTrigger
+                    asChild
+                    className="text-sm mx-2 my-2 cursor-pointer hover:font-semibold"
+                  >
+                    <div>Create New Batch</div>
+                  </SheetTrigger>
+                  <SheetContent className="w-1/3 overflow-y-scroll">
+                    <SheetHeader className="flex text-start mb-5">
+                      <SheetTitle className="text-2xl">Edit Book</SheetTitle>
+                    </SheetHeader>
+ 
+                    <NewBatchForm id={product.id} />
+                  </SheetContent>
+                </Sheet>
+              </DropdownMenuItem>
+
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+      );
+    },
+  },
+  {
+    id: "view",
+    cell: ({ row }) => {
+      const product = row.original;
+
+      return (
+        <Link href={`/product/${product.id}`} ><button className="rounded-sm h-[40px] w-fit bg-blue-600 hover:bg-blue-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
       );
     },
   },

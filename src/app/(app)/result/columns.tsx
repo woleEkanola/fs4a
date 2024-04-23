@@ -9,28 +9,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-// import {
-//   DropdownMenu,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-//   DropdownMenuLabel,
-//   DropdownMenuSeparator,
-//   DropdownMenuTrigger,
-// } from "@/components/ui/dropdown-menu";
-// import {
-//   Sheet,
-//   SheetContent,
-//   SheetHeader,
-//   SheetTitle,
-//   SheetTrigger,
-// } from "@/components/ui/sheet";
 import { ColumnDef } from "@tanstack/react-table";
-// import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import FormatDate from "@/components/FormatDate";
 import React from "react";
 import { IResult } from "@/lib/models/models";
 import { toast } from "@/components/ui/use-toast";
-import { deleteResult } from "@/lib/api-calls";
+import { deleteResult, getSingleProduct } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
@@ -112,16 +96,34 @@ const HandleDelete = ({ results }: DeleteProps) => {
 
 export const columns: ColumnDef<IResult>[] = [
   {
-    accessorKey: "product_id",
-    header: "Product_Id",
+    id: "product_name",
+    header: "Product Name",
+    cell: ({row}) => {
+      const product = row.original.product;
+      return (
+        <p>{product.name}</p>
+      )
+    }
   },
   {
-    accessorKey: "test_id",
-    header: "Test_Id",
+    id: "test_name",
+    header: "Test Name",
+    cell: ({row}) => {
+      const test = row.original.test;
+      return (
+        <p>{test.name}</p>
+      )
+    }
   },
   {
-    accessorKey: "line_id",
-    header: "Line_Id",
+    accessorKey: "line_name",
+    header: "Line Name",
+    cell: ({row}) => {
+      const line = row.original.line;
+      return (
+        <p>{line.name}</p>
+      )
+    }
   },
   {
     accessorKey: "value",

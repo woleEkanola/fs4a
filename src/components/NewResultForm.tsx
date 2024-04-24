@@ -127,21 +127,23 @@ const NewResultForm = (props: ResultFormProps) => {
                         testId !== "" && props.tests.find(test => test.id === testId)?.lines.map((line, index) => {
                           return (
                             <div className="mt-4 flex flex-col gap-y-2" key={line.id}>
-                              <FormField
-                                control={form.control}
-                                name={`lines.${index}.line_id`}
-                                defaultValue={line.id}
-                                render={({ field }) => (
-                                  <FormItem
-                                    className="w-full">
-                                    <FormLabel> Line Id </FormLabel>
-                                    <FormControl>
-                                      <Input {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )}
-                              />
+                              <div className="hidden">
+                                <FormField
+                                  control={form.control}
+                                  name={`lines.${index}.line_id`}
+                                  defaultValue={line.id}
+                                  render={({ field }) => (
+                                    <FormItem
+                                      className="w-full">
+                                      <FormLabel> Line Id </FormLabel>
+                                      <FormControl>
+                                        <Input {...field} />
+                                      </FormControl>
+                                      <FormMessage />
+                                    </FormItem>
+                                  )}
+                                />
+                              </div>
                               <FormField
                                 control={form.control}
                                 name={`lines.${index}.value`}

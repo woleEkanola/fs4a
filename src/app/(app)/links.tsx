@@ -14,11 +14,6 @@ export const links = [
     icon: <LuBackpack className="size-5 mr-2" />
   },
   {
-    name: "Batch",
-    url: "/batch",
-    icon: <LuLayers className="size-5 mr-2" />
-  },
-  {
     name: "Test",
     url: "/test",
     icon: <LuTestTubes className="size-5 mr-2" />

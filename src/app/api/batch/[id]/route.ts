@@ -30,9 +30,8 @@ export async function DELETE (
 ) {
   const { id } = params;
 
-  const deleteBatch = await prisma.batch.update({
+  const deleteBatch = await prisma.batch.delete({
     where: { id },
-    data: { deleted_at: new Date() },
   });
 
   return NextResponse.json(deleteBatch);

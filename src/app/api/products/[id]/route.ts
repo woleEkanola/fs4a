@@ -37,3 +37,16 @@ export async function DELETE (
 
   return NextResponse.json(deletedProduct);
 }
+
+export async function POST (req: NextRequest, { params }: { params: { id: string } }) {
+  try {
+    const { id } = params;
+    const product = await prisma.product.findFirst({ where: { id: id }, include: { batch: { orderBy: { latest: 'desc' } } } });
+
+    return NextResponse.json(product);
+  } catch (error) {
+    console.error("Error in POST request:", error);
+
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
+}

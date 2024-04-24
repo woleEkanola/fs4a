@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IApiError, IApiResponse, IBatch, ILine, IProduct, IResult, ITest, IValidationError } from "./models/models";
-import { batchSchema, lineSchema, productSchema, resultSchema, testSchema, updateBatchSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { batchSchema, latestBatchSchema, lineSchema, productSchema, resultSchema, testSchema, updateBatchSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 
 async function handleValidationResponse (response: Response) {
   const issues = await response.json() as IValidationError[];
@@ -121,6 +121,10 @@ export const getSingleTest = async (id: string): Promise<IApiResponse<ITest>> =>
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test/" + id, { method: "POST" }));
 };
 
+export const getSingleProduct = async (id: string): Promise<IApiResponse<IProduct>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/" + id, { method: "POST" }));
+};
+
 export const getLines = async (): Promise<IApiResponse<ILine[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line", { method: "GET" }));
 };
@@ -159,4 +163,11 @@ export const deleteResult = async (id: string): Promise<IApiResponse<IResult>> =
 
 export const getSingleResult = async (id: string): Promise<IApiResponse<IResult>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result/" + id, { method: "POST" }));
+};
+
+export const updateToLatestBatch = async (id: string, data: z.infer<typeof latestBatchSchema>): Promise<IApiResponse<IBatch>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/latest/" + id, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  }));
 };

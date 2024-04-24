@@ -67,7 +67,7 @@ const EditBatchForm = ({ id, name, product_id, description }: IEditBatchFormProp
                   description: "Batch updated successfully!",
                   title: "Success"
                 });
-                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_ALL_BATCHES] });
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT] });
                 form.reset();
               } else {
                 console.error("Failed to update Product", error);
@@ -95,30 +95,32 @@ const EditBatchForm = ({ id, name, product_id, description }: IEditBatchFormProp
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error(error))} className="form mt-5">
                     <div className="flex flex-col gap-4 items-cente">
-                      <FormField
-                        control={form.control}
-                        name="product_id"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel> Select Product </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value as string}>
-                              <FormControl>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Choose a product" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {products?.map((product) => {
-                                  return (
-                                    <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
-                                  );
-                                })}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+                      <div className="hidden">
+                        <FormField
+                          control={form.control}
+                          name="product_id"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel> Select Product </FormLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value as string}>
+                                <FormControl>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Choose a product" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {products?.map((product) => {
+                                    return (
+                                      <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
+                                    );
+                                  })}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
                       <FormField
                         control={form.control}
                         name="name"

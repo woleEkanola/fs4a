@@ -1,13 +1,15 @@
 "use client";
 
-import { getSingleResult } from "@/lib/api-calls";
-import { IResult } from "@/lib/models/models";
-import { QUERY_KEY } from "@/lib/rbac";
-import { useQuery } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import { getSingleResult } from '@/lib/api-calls';
+import { IResult } from '@/lib/models/models';
+import { QUERY_KEY } from '@/lib/rbac';
+import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'next/navigation';
+import React, { useState } from 'react'
 
-const ResultDetails = () => {
+type Props = {}
+
+const ResultDetails = (props: Props) => {
   const [result, setResult] = useState<IResult>();
   const params = useParams() as { id: string };
 
@@ -37,21 +39,21 @@ const ResultDetails = () => {
     },
   });
 
-  if(isLoading) {
+  if(isLoading){
     return (
-      <div>Loading...</div>
-    );
-  }
+      <div>Loading....</div>
+    )
+  };
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold my-4">Result Details</h2>
+      <h2 className='font-semibold text-2xl my-4'>Result Details</h2>
       <div>
-        <p>Result Value: {result?.value}</p>
-        <p>Result Comment: {result?.comment}</p>
+        <p>Result Name: {result?.id}</p>
+        <p>Comments: {result?.comment}</p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ResultDetails;
+export default ResultDetails

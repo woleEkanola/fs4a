@@ -7,5 +7,7 @@ export const QUERY_KEY = {
   GET_TEST_LINES: "getTestLines",
   GET_ALL_RESULTS: "getAllResults",
   GET_SINGLE_RESULT: "getAllSingleResult",
-  GET_SINGLE_PRODUCT: "getAllSingleProduct"
+  GET_SINGLE_PRODUCT: "getAllSingleProduct",
+  GET_LATEST_BATCH: "getLatestBatch",
+  GET_SINGLE_BATCH: "getSingleBatch"
 };

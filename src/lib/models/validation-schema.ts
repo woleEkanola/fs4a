@@ -19,10 +19,11 @@ export const testSchema = z.object({
 export const resultSchema = z.object({
   product_id: z.string(),
   test_id: z.string(),
+  batch_id: z.string(),
   lines: z.array(
     z.object({
       line_id: z.string(),
-      value: z.coerce.number().min(0),
+      value: z.coerce.string(),
       comment: z.string().optional(),
     })
   ),
@@ -30,6 +31,7 @@ export const resultSchema = z.object({
 
 export const lineSchema = z.object({
   name: z.string(),
+  data_type: z.string(),
   test_id: z.string(),
   description: z.string(),
   value: z.number().optional(),

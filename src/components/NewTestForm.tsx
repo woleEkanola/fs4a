@@ -77,7 +77,7 @@ const NewTestForm = () => {
                             className="w-full">
                             <FormLabel> Test Name </FormLabel>
                             <FormControl>
-                              <Input placeholder="Please enter product name" {...field} />
+                              <Input placeholder="Please enter test name" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -91,7 +91,7 @@ const NewTestForm = () => {
                             className="w-full">
                             <FormLabel> Test Description </FormLabel>
                             <FormControl>
-                              <Textarea placeholder="Please enter the perfect binding cost" {...field} />
+                              <Textarea placeholder="Please enter test description" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

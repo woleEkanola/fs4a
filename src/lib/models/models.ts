@@ -27,6 +27,7 @@ export interface IBatch extends IBase {
   name: string;
   description: string;
   product_id: string;
+  result: IResult[];
   latest?: boolean;
 }
 
@@ -45,7 +46,7 @@ export interface ITest extends IBase {
 export interface ILine extends IBase {
   name: string;
   description: string;
-  value?: number;
+  data_type: string;
   test_id: string;
 }
 
@@ -56,6 +57,6 @@ export interface IResult extends IBase {
   test: ITest;
   line: ILine;
   product_id: string;
-  value: number;
+  value: string;
   comment?: string;
 }

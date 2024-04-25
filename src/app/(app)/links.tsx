@@ -18,11 +18,6 @@ export const links = [
     url: "/test",
     icon: <LuTestTubes className="size-5 mr-2" />
   },
-  {
-    name: "Result",
-    url: "/result",
-    icon: <LuSave className="size-5 mr-2" />
-  },
 ];
 
 export type Links = (typeof links)[number];

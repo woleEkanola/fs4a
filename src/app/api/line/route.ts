@@ -26,8 +26,8 @@ export async function POST (req: NextRequest) {
       data: {
         name: validation.data.name,
         description: validation.data.description,
+        data_type: validation.data.data_type,
         test_id: validation.data.test_id,
-        value: validation.data.value ?? 0
       }
     });
 

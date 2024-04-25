@@ -76,7 +76,6 @@ export function SingleTestTable<TData, TValue> ({
               <TableRow
                 key={row.id}
                 data-state={row.getIsSelected() && "selected"}
-                className="bg-red-400"
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>

@@ -41,6 +41,11 @@ export async function DELETE (
 export async function POST (req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
+
+    if (!id) {
+      return NextResponse.json({ error: "Product Id not found" }, { status: 400 });
+    }
+
     const product = await prisma.product.findFirst({ where: { id: id }, include: { batch: { orderBy: { latest: 'desc' } } } });
 
     return NextResponse.json(product);

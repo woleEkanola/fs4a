@@ -36,6 +36,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
 import EditBatchForm from "@/components/EditBatchForm";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 
 export type BatchProps = {
   name: string;
@@ -232,6 +233,16 @@ export const columns: ColumnDef<IBatch>[] = [
       )
     }
     }
-  }
+  },
+  {
+    id: "view",
+    cell: ({ row }) => {
+      const batch = row.original;
+
+      return (
+        <Link href={`/product/batch/${batch.id}`} ><button className="rounded-sm h-[40px] w-fit bg-blue-600 hover:bg-blue-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
+      );
+    },
+  },
 
 ];

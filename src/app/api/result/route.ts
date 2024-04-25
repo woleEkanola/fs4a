@@ -29,6 +29,7 @@ export async function POST (req: NextRequest) {
         data: {
           product_id: validation.data.product_id,
           test_id: validation.data.test_id,
+          batch_id: validation.data.batch_id,
           line_id: line.line_id,
           value: line.value,
           comment: line.comment ?? "No comments"

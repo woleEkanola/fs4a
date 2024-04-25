@@ -8,6 +8,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React from "react";
@@ -93,10 +94,33 @@ const NewLineForm = (props: LineFormProps) => {
                             className="w-full">
                             <FormLabel> Line Name </FormLabel>
                             <FormControl>
-                              <Input placeholder="Please enter product name" {...field} />
+                              <Input placeholder="Please enter line name" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="data_type"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel> Select Data Type </FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value as string}>
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Choose a Data Type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem key="text" value="text">Text</SelectItem>
+                                <SelectItem key="number" value="number">Number</SelectItem>
+                                <SelectItem key="trueOrFalse" value="trueOrFalse">TrueOrFalse</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+
                         )}
                       />
                       <FormField
@@ -107,7 +131,7 @@ const NewLineForm = (props: LineFormProps) => {
                             className="w-full">
                             <FormLabel> Line Description </FormLabel>
                             <FormControl>
-                              <Textarea placeholder="Please enter the perfect binding cost" {...field} />
+                              <Textarea placeholder="Please enter line description" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

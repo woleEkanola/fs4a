@@ -88,7 +88,7 @@ const NewProductForm = () => {
                             className="w-full">
                             <FormLabel> Product Description </FormLabel>
                             <FormControl>
-                              <Textarea placeholder="Please enter the perfect binding cost" {...field} />
+                              <Textarea placeholder="Please enter product description" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

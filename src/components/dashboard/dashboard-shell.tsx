@@ -3,7 +3,8 @@
 import { FaChevronRight } from "react-icons/fa";
 import React, { BaseSyntheticEvent, ReactNode, useState } from "react";
 import { Sidebar, SidebarMobile } from ".";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
 
 export interface Link {
   name: string;
@@ -26,11 +27,16 @@ export default function DashboardShell ({ title, children, hideLogout, logoutRed
     if (logoutRedirectTo) router.push(logoutRedirectTo);
   };
 
+  const handleUserSignOut =  () => {
+    signOut();
+    redirect("login");
+  };
+
   return (
     <div className="grid">
       <SidebarMobile
         title={title}
-        logout={logout}
+        logout={handleUserSignOut}
         links={links}
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
@@ -45,7 +51,7 @@ export default function DashboardShell ({ title, children, hideLogout, logoutRed
         <Sidebar
           title={title}
           links={links}
-          logout={logout}
+          logout={handleUserSignOut}
           hideLogout={hideLogout}
         />
       </div>

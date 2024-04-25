@@ -9,29 +9,65 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/components/ui/use-toast";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { resultSchema } from "@/lib/models/validation-schema";
-import { createResult } from "@/lib/api-calls";
-import { useQueryClient } from "@tanstack/react-query";
+import { createResult, getLatestBatch } from "@/lib/api-calls";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
-import { IProduct, ITest } from "@/lib/models/models";
+import { IBatch, IProduct, ITest } from "@/lib/models/models";
 import { Textarea } from "./ui/textarea";
 
 interface ResultFormProps {
-  tests: ITest[];
-  products: IProduct[];
+  tests: ITest[] | undefined;
+  productId: string;
+  batchId: string;
 }
 
 const NewResultForm = (props: ResultFormProps) => {
   const [testId, setTestId] = useState<string>("");
+  const [productId, setProductId] = useState<string>("");
+  const [latestBatch, setLatestBatch] = useState<IBatch>();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+
+  const { refetch } = useQuery({
+    queryKey: [QUERY_KEY.GET_LATEST_BATCH],
+    queryFn: async () => {
+      const { data, error, validationErrors } = await getLatestBatch(productId);
+
+      if (validationErrors?.length) {
+        console.error(validationErrors[0].message);
+
+        return;
+      }
+
+      if (error) {
+        console.error(error);
+
+        return;
+      }
+
+      if (data) {
+        setLatestBatch(data);
+      }
+
+      return data;
+    },
+    enabled: productId !== ""
+  });
+
+  useEffect(()=>{
+    if(productId !== "") {
+      refetch()
+    }
+  }, [refetch, productId])
 
             type TFormData = z.infer<typeof resultSchema>;
 
@@ -46,7 +82,7 @@ const NewResultForm = (props: ResultFormProps) => {
                   description: "Test conducted successfully!",
                   title: "Success"
                 });
-                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_ALL_RESULTS] });
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_BATCH] });
                 form.reset();
               } else {
                 console.error("Failed to Create result", error);
@@ -76,24 +112,30 @@ const NewResultForm = (props: ResultFormProps) => {
                     <div className="flex flex-col gap-4 items-cente">
                       <FormField
                         control={form.control}
-                        name="product_id"
+                        name={"product_id"}
+                        defaultValue={props.productId}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormLabel> Select Product </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value as string}>
-                              <FormControl>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Choose a product" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {props.products?.map((product) => {
-                                  return (
-                                    <SelectItem key={product.id} value={product.id}>{product.name}</SelectItem>
-                                  );
-                                })}
-                              </SelectContent>
-                            </Select>
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Product Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter batch id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       <FormField
+                        control={form.control}
+                        name={"batch_id"}
+                        defaultValue={props.batchId}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Batch Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter batch id" {...field} />
+                            </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -124,40 +166,92 @@ const NewResultForm = (props: ResultFormProps) => {
                         )}
                       />
                       {
-                        testId !== "" && props.tests.find(test => test.id === testId)?.lines.map((line, index) => {
+                        testId !== "" && props.tests !== undefined ? props.tests.find(test => test.id === testId)?.lines.map((line, index) => {
                           return (
                             <div className="mt-4 flex flex-col gap-y-2" key={line.id}>
                               <div className="hidden">
-                                <FormField
+                              <FormField
+                                    control={form.control}
+                                    name={`lines.${index}.line_id`}
+                                    defaultValue={line.id}
+                                    render={({ field }) => (
+                                      <FormItem
+                                        className="w-full">
+                                        <FormLabel> Line Id </FormLabel>
+                                        <FormControl>
+                                          <Input {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                      </FormItem>
+                                    )}
+                                  />
+                              </div>
+                                { line.data_type === "number" ?
+                                  <FormField
+                                    control={form.control}
+                                    name={`lines.${index}.value`}
+                                    render={({ field }) => (
+                                      <FormItem
+                                        className="w-full">
+                                        <FormLabel> {line.name} </FormLabel>
+                                        <FormControl>
+                                          <Input type="number" placeholder="Enter number value" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                      </FormItem>
+                                    )}
+                                  /> :
+                                  line.data_type === "trueOrFalse" ?
+                                  <FormField
                                   control={form.control}
-                                  name={`lines.${index}.line_id`}
-                                  defaultValue={line.id}
+                                  name={`lines.${index}.value`}
                                   render={({ field }) => (
-                                    <FormItem
-                                      className="w-full">
-                                      <FormLabel> Line Id </FormLabel>
+                                    <FormItem className="space-y-3">
+                                      <FormLabel>{line.name}</FormLabel>
                                       <FormControl>
-                                        <Input {...field} />
+                                        <RadioGroup
+                                          onValueChange={field.onChange}
+                                          defaultValue={field.value}
+                                          className="flex flex-col space-y-1"
+                                        >
+                                          <FormItem className="flex items-center space-x-3 space-y-0">
+                                            <FormControl>
+                                              <RadioGroupItem value="true" />
+                                            </FormControl>
+                                            <FormLabel className="font-normal">
+                                              True
+                                            </FormLabel>
+                                          </FormItem>
+                                          <FormItem className="flex items-center space-x-3 space-y-0">
+                                            <FormControl>
+                                              <RadioGroupItem value="false" />
+                                            </FormControl>
+                                            <FormLabel className="font-normal">
+                                              False
+                                            </FormLabel>
+                                          </FormItem>
+                                        </RadioGroup>
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
                                   )}
-                                />
-                              </div>
-                              <FormField
-                                control={form.control}
-                                name={`lines.${index}.value`}
-                                render={({ field }) => (
-                                  <FormItem
-                                    className="w-full">
-                                    <FormLabel> {line.name} </FormLabel>
-                                    <FormControl>
-                                      <Input placeholder="Please enter value" type="number" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                  </FormItem>
-                                )}
-                              />
+                                /> :
+                                  <FormField
+                                    control={form.control}
+                                    name={`lines.${index}.value`}
+                                    render={({ field }) => (
+                                      <FormItem
+                                        className="w-full">
+                                        <FormLabel> {line.name} </FormLabel>
+                                        <FormControl>
+                                          <Input placeholder="Enter text value" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                      </FormItem>
+                                    )}
+                                  />
+                                }
+                              
                               <FormField
                                 control={form.control}
                                 name={`lines.${index}.comment`}
@@ -174,7 +268,7 @@ const NewResultForm = (props: ResultFormProps) => {
                               />
                             </div>
                           );
-                        })
+                        }) : null
                       }
                       <div className="flex justify-end my-3">
                         <Button type="submit"
@@ -186,7 +280,7 @@ const NewResultForm = (props: ResultFormProps) => {
                     </div>
                   </form>
                 </Form>
-              </div>
+              </div> 
             );
 };
 

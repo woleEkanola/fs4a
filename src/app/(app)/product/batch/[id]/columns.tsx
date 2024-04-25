@@ -157,7 +157,7 @@ export const columns: ColumnDef<IResult>[] = [
       const result = row.original;
 
       return (
-        <Link href={`/result/${result.id}`} ><button className="rounded-sm h-[40px] w-fit bg-blue-600 hover:bg-blue-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
+        <Link href={`/product/result/${result.id}`} ><button className="rounded-sm h-[40px] w-fit bg-blue-600 hover:bg-blue-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
       );
     },
   },

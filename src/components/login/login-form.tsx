@@ -19,7 +19,6 @@ export default function LoginForm () {
   const { toast } = useToast();
 
   async function onSubmit (values: LoginFormInput) {
-    console.log("hi");
 
     try {
       const response = await signIn(

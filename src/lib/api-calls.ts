@@ -171,3 +171,11 @@ export const updateToLatestBatch = async (id: string, data: z.infer<typeof lates
     body: JSON.stringify(data),
   }));
 };
+
+export const getLatestBatch = async (id: string): Promise<IApiResponse<IBatch>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/latest/" + id, { method: "POST" }));
+};
+
+export const getSingleBatch = async (id: string): Promise<IApiResponse<IBatch>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/" + id, { method: "POST" }));
+};

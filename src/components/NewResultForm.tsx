@@ -18,10 +18,10 @@ import { useToast } from "@/components/ui/use-toast";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { resultSchema } from "@/lib/models/validation-schema";
-import { createResult, getLatestBatch } from "@/lib/api-calls";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createResult } from "@/lib/api-calls";
+import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
-import { IBatch, IProduct, ITest } from "@/lib/models/models";
+import { IBatch, ITest } from "@/lib/models/models";
 import { Textarea } from "./ui/textarea";
 
 interface ResultFormProps {
@@ -32,42 +32,9 @@ interface ResultFormProps {
 
 const NewResultForm = (props: ResultFormProps) => {
   const [testId, setTestId] = useState<string>("");
-  const [productId, setProductId] = useState<string>("");
-  const [latestBatch, setLatestBatch] = useState<IBatch>();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { refetch } = useQuery({
-    queryKey: [QUERY_KEY.GET_LATEST_BATCH],
-    queryFn: async () => {
-      const { data, error, validationErrors } = await getLatestBatch(productId);
-
-      if (validationErrors?.length) {
-        console.error(validationErrors[0].message);
-
-        return;
-      }
-
-      if (error) {
-        console.error(error);
-
-        return;
-      }
-
-      if (data) {
-        setLatestBatch(data);
-      }
-
-      return data;
-    },
-    enabled: productId !== ""
-  });
-
-  useEffect(()=>{
-    if(productId !== "") {
-      refetch()
-    }
-  }, [refetch, productId])
 
             type TFormData = z.infer<typeof resultSchema>;
 

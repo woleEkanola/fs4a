@@ -125,6 +125,10 @@ export const getSingleProduct = async (id: string): Promise<IApiResponse<IProduc
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/" + id, { method: "POST" }));
 };
 
+export const getSingleProductResults = async (id: string): Promise<IApiResponse<IProduct>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/" + id, { method: "GET" }));
+};
+
 export const getLines = async (): Promise<IApiResponse<ILine[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line", { method: "GET" }));
 };

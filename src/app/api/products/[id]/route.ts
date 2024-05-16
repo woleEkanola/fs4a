@@ -55,3 +55,21 @@ export async function POST (req: NextRequest, { params }: { params: { id: string
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+
+export async function GET (req: NextRequest, { params }: { params: { id: string } }) {
+  try {
+    const { id } = params;
+
+    if (!id) {
+      return NextResponse.json({ error: "Product Id not found" }, { status: 400 });
+    }
+
+    const product = await prisma.product.findFirst({ where: { id: id }, include: { batch: { where: {latest: true}, include: {result: {include: {test: true, product: true, line: true}}} } } });
+
+    return NextResponse.json(product);
+  } catch (error) {
+    console.error("Error in POST request:", error);
+
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
+}

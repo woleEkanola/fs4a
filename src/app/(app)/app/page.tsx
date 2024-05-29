@@ -131,17 +131,17 @@ export default function AppPage () {
     {
       stat: products.length,
       category: "Products",
-      icon: <LuBackpack color='#18BA83' size={50} />
+      icon: LuBackpack
     },
     {
       stat: tests.length,
       category: "Tests",
-      icon: <LuTestTube color='#18BA83' size={50} />
+      icon: LuTestTube
     },
     {
       stat: results.length,
       category: "Results",
-      icon: <LuHome color='#18BA83' size={50} />
+      icon: LuHome
     },
   ];
 

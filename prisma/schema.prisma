@@ -89,6 +89,7 @@ model Product {
   description   String?
   batch         Batch[]
   result        Result[]
+  feedbackResponse FeedbackResponse[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
   deleted_at    DateTime?
@@ -104,6 +105,7 @@ model Batch {
   product_id    String
   latest        Boolean  @default(false)
   result        Result[]
+  feedbackResponse FeedbackResponse[]
   product       Product @relation(fields: [product_id], references: [id])
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt
@@ -128,6 +130,23 @@ model Test {
   @@map(name: "tests")
 }
 
+model Feedback {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  comment       String?
+  questions     Questions[]
+  feedbackResponse FeedbackResponse[]
+  product_id    String?
+  batch_id      String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "feedback")
+}
+
 model Line {
   id            String    @id @default(uuid())
   name          String
@@ -142,6 +161,22 @@ model Line {
 
   @@index([deleted_at])
   @@map(name: "lines")
+}
+
+model Questions {
+  id            String    @id @default(uuid())
+  name          String
+  data_type     String
+  description   String?
+  feedback_id   String
+  feedback      Feedback  @relation(fields: [feedback_id], references: [id])
+  feedbackResponse FeedbackResponse[]
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "questions")
 }
 
 model Result {
@@ -162,4 +197,24 @@ model Result {
 
   @@index([deleted_at])
   @@map(name: "results")
+}
+
+model FeedbackResponse {
+  id            String    @id @default(uuid())
+  product_id    String
+  product       Product  @relation(fields: [product_id], references: [id])
+  batch_id      String
+  batch         Batch    @relation(fields: [batch_id], references: [id])
+  feedback_id   String
+  feedback      Feedback @relation(fields: [feedback_id], references: [id])
+  question_id   String
+  question      Questions @relation(fields: [question_id], references: [id])
+  value         String
+  comment       String?
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  deleted_at    DateTime?
+
+  @@index([deleted_at])
+  @@map(name: "feedbackResponse")
 }

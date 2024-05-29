@@ -16,6 +16,26 @@ export const testSchema = z.object({
   description: z.string(),
 });
 
+export const feedbackSchema = z.object({
+  name: z.string(),
+  description: z.string(),
+  product_id: z.string().optional(),
+  batch_id: z.string().optional()
+});
+
+export const feedbackResponseSchema = z.object({
+  product_id: z.string(),
+  feedback_id: z.string(),
+  batch_id: z.string(),
+  questions: z.array(
+    z.object({
+      question_id: z.string(),
+      value: z.coerce.string(),
+      comment: z.string().optional(),
+    })
+  ),
+});
+
 export const resultSchema = z.object({
   product_id: z.string(),
   test_id: z.string(),
@@ -33,6 +53,14 @@ export const lineSchema = z.object({
   name: z.string(),
   data_type: z.string(),
   test_id: z.string(),
+  description: z.string(),
+  value: z.number().optional(),
+});
+
+export const questionSchema = z.object({
+  name: z.string(),
+  data_type: z.string(),
+  feedback_id: z.string(),
   description: z.string(),
   value: z.number().optional(),
 });
@@ -55,6 +83,13 @@ export const updateBatchSchema = z.object({
 });
 
 export const updateTestSchema = z.object({
+  name: z.string().min(2, { message: "Title must be at least 2 characters long" })
+    .max(100, { message: "Title must be at most 100 characters long" })
+    .optional(),
+  description: z.string().optional(),
+});
+
+export const updateFeedbackSchema = z.object({
   name: z.string().min(2, { message: "Title must be at least 2 characters long" })
     .max(100, { message: "Title must be at most 100 characters long" })
     .optional(),

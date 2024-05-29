@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { IApiError, IApiResponse, IBatch, ILine, IProduct, IResult, ITest, IValidationError } from "./models/models";
-import { batchSchema, latestBatchSchema, lineSchema, productSchema, resultSchema, testSchema, updateBatchSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { IApiError, IApiResponse, IBatch, IFeedback, IFeedbackResponse, ILine, IProduct, IQuestion, IResult, ITest, IValidationError } from "./models/models";
+import { batchSchema, feedbackResponseSchema, feedbackSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 
 async function handleValidationResponse (response: Response) {
   const issues = await response.json() as IValidationError[];
@@ -96,8 +96,19 @@ export const getTests = async (): Promise<IApiResponse<ITest[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test", { method: "GET" }));
 };
 
+export const getFeedbacks = async (): Promise<IApiResponse<IFeedback[]>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback", { method: "GET" }));
+};
+
 export const createTest = async (input: z.infer<typeof testSchema>): Promise<IApiResponse<ITest>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test", {
+    method: "POST",
+    body: JSON.stringify(input),
+  }));
+};
+
+export const createFeedback = async (input: z.infer<typeof feedbackSchema>): Promise<IApiResponse<IFeedback>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback", {
     method: "POST",
     body: JSON.stringify(input),
   }));
@@ -110,8 +121,22 @@ export const editTest = async (id: string, data: z.infer<typeof updateTestSchema
   }));
 };
 
+export const editFeedback = async (id: string, data: z.infer<typeof updateFeedbackSchema>): Promise<IApiResponse<IFeedback>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback/" + id, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  }));
+};
+
 export const deleteTest = async (id: string): Promise<IApiResponse<ITest>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test/" + id, {
+    method: "DELETE",
+    headers: { "contentType": "application/json" },
+  }));
+};
+
+export const deleteFeedback = async (id: string): Promise<IApiResponse<IFeedback>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback/" + id, {
     method: "DELETE",
     headers: { "contentType": "application/json" },
   }));
@@ -121,8 +146,16 @@ export const getSingleTest = async (id: string): Promise<IApiResponse<ITest>> =>
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test/" + id, { method: "POST" }));
 };
 
+export const getSingleFeedback = async (id: string): Promise<IApiResponse<IFeedback>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback/" + id, { method: "POST" }));
+};
+
 export const getSingleProduct = async (id: string): Promise<IApiResponse<IProduct>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/" + id, { method: "POST" }));
+};
+
+export const getProductBatches = async (id: string): Promise<IApiResponse<IBatch[]>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/product" + id, { method: "POST" }));
 };
 
 export const getSingleProductResults = async (id: string): Promise<IApiResponse<IProduct>> => {
@@ -133,8 +166,19 @@ export const getLines = async (): Promise<IApiResponse<ILine[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line", { method: "GET" }));
 };
 
+export const getQuestions = async (): Promise<IApiResponse<IQuestion[]>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/question", { method: "GET" }));
+};
+
 export const createLine = async (input: z.infer<typeof lineSchema>): Promise<IApiResponse<ILine>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line", {
+    method: "POST",
+    body: JSON.stringify(input),
+  }));
+};
+
+export const createQuestion = async (input: z.infer<typeof questionSchema>): Promise<IApiResponse<IQuestion>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/question", {
     method: "POST",
     body: JSON.stringify(input),
   }));
@@ -147,12 +191,30 @@ export const deleteLine = async (id: string): Promise<IApiResponse<ILine>> => {
   }));
 };
 
+export const deleteQuestion = async (id: string): Promise<IApiResponse<IQuestion>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/question/" + id, {
+    method: "DELETE",
+    headers: { "contentType": "application/json" },
+  }));
+};
+
 export const getResults = async (): Promise<IApiResponse<IResult[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result", { method: "GET" }));
 };
 
+export const getFeedbackResponse = async (): Promise<IApiResponse<IFeedbackResponse[]>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedbackResponse", { method: "GET" }));
+};
+
 export const createResult = async (input: z.infer<typeof resultSchema>): Promise<IApiResponse<IResult>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/result", {
+    method: "POST",
+    body: JSON.stringify(input),
+  }));
+};
+
+export const createFeedbackResponse = async (input: z.infer<typeof feedbackResponseSchema>): Promise<IApiResponse<IFeedbackResponse>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedbackResponse", {
     method: "POST",
     body: JSON.stringify(input),
   }));

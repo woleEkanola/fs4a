@@ -15,6 +15,7 @@ export function Sidebar ({ logout, links, title, hideLogout }: SidebarProps) {
   return (
     <div className="flex grow flex-col justify-between bg-white relative px-3 py-4">
       <div className="space-y-3">
+        <p style={{fontWeight: "bolder", fontSize: "26px", color: "#007B51", marginLeft: "8px"}}>FS4A</p>
         <div className="px-4">
           {
             title && (
@@ -24,7 +25,7 @@ export function Sidebar ({ logout, links, title, hideLogout }: SidebarProps) {
             )
           }
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1" style={{marginTop: "50px"}} >
           {links.map((item, i) => (
             <SidebarItem
               key={`${item.name}-${i}`}

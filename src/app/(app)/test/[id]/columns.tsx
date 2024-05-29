@@ -99,10 +99,6 @@ export const columns: ColumnDef<ILine>[] = [
     header: "Name",
   },
   {
-    accessorKey: "test_id",
-    header: "Test_Id",
-  },
-  {
     accessorKey: "description",
     header: "Description",
   },

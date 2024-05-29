@@ -3,7 +3,7 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import React, { useState } from "react";
 import { BatchTable } from "./data-table";
-import { columns } from "./columns";
+import { testColumns } from "./columns";
 import { useQuery } from "@tanstack/react-query";
 import { getTests } from "@/lib/api-calls";
 import { QUERY_KEY } from "@/lib/rbac";
@@ -64,7 +64,7 @@ const Tests = () => {
           </SheetContent>
         </Sheet>
       </div>
-      <BatchTable columns={columns} data={tests} />
+      <BatchTable columns={testColumns} data={tests} />
     </div>
   );
 };

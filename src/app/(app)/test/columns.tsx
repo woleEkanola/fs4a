@@ -111,7 +111,7 @@ const HandleDelete = ({ test }: DeleteProps) => {
   );
 };
 
-export const columns: ColumnDef<ITest>[] = [
+export const testColumns: ColumnDef<ITest>[] = [
   {
     accessorKey: "name",
     header: "Name",
@@ -180,7 +180,7 @@ export const columns: ColumnDef<ITest>[] = [
       const test = row.original;
 
       return (
-        <Link href={`/test/${test.id}`} ><button className="rounded-sm h-[40px] w-fit bg-blue-600 hover:bg-blue-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
+        <Link href={`/test/${test.id}`} ><button style={{backgroundColor: "#00B074"}} className="rounded-sm h-[40px] w-fit text-white text-x flex items-center justify-center gap-2 cursor-pointer px-4 shadow-lg hover:shadow-none">View</button></Link>
       );
     },
   },

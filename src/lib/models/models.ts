@@ -43,11 +43,24 @@ export interface ITest extends IBase {
   lines: ILine[];
 }
 
+export interface IFeedback extends IBase {
+  name: string;
+  description: string;
+  questions: IQuestion[];
+}
+
 export interface ILine extends IBase {
   name: string;
   description: string;
   data_type: string;
   test_id: string;
+}
+
+export interface IQuestion extends IBase {
+  name: string;
+  description: string;
+  data_type: string;
+  feedback_id: string;
 }
 
 export interface IResult extends IBase {
@@ -56,6 +69,17 @@ export interface IResult extends IBase {
   product: IProduct;
   test: ITest;
   line: ILine;
+  product_id: string;
+  value: string;
+  comment?: string;
+}
+
+export interface IFeedbackResponse extends IBase {
+  batch_id: string;
+  question_id: string;
+  product: IProduct;
+  batch: IBatch;
+  question: IQuestion;
   product_id: string;
   value: string;
   comment?: string;

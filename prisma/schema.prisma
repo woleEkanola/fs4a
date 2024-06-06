@@ -153,6 +153,10 @@ model Line {
   data_type     String
   description   String?
   test_id       String
+  options       String?
+  good          String?
+  bad           String?
+  great         String?
   tests         Test      @relation(fields: [test_id], references: [id])
   result        Result[]
   created_at    DateTime  @default(now())
@@ -190,6 +194,7 @@ model Result {
   batch_id      String
   batch         Batch    @relation(fields: [batch_id], references: [id])
   value         String
+  rating        String?
   comment       String?
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt

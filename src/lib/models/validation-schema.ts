@@ -54,7 +54,11 @@ export const lineSchema = z.object({
   data_type: z.string(),
   test_id: z.string(),
   description: z.string(),
+  options: z.string().optional(),
   value: z.number().optional(),
+  good: z.string().optional(),
+  bad: z.string().optional(),
+  great: z.string().optional(),
 });
 
 export const questionSchema = z.object({

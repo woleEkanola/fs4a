@@ -6,22 +6,23 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React, { useState } from 'react'
 import z from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { IQuestion } from "@/lib/models/models";
+import { IProduct, IQuestion } from "@/lib/models/models";
 import { createFeedbackResponse, getFeedbacks } from "@/lib/api-calls";
 import { QUERY_KEY } from "@/lib/rbac";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { feedbackResponseSchema, resultSchema } from "@/lib/models/validation-schema";
+import { feedbackResponseSchema } from "@/lib/models/validation-schema";
 import { useToast } from "./ui/use-toast";
 
-type Props = {}
+type Props = {
+  product: IProduct;
+}
 
 const QuestionForm = (props: Props) => {
   const [questions, setQuestions] = useState<IQuestion[]>()
@@ -99,71 +100,169 @@ const QuestionForm = (props: Props) => {
             return (
               <div>
                 <div className="my-4 flex gap-2 items-start">
+                <FormField
+                        control={form.control}
+                        name={"product_id"}
+                        defaultValue={props.product?.id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Product Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter batch id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       <FormField
+                        control={form.control}
+                        name={"batch_id"}
+                        defaultValue={props.product?.batch.find(item => item.latest)?.id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Batch Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter batch id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name={"feedback_id"}
+                        defaultValue={question.feedback_id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Batch Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter batch id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      
                   <p>{index + 1}.</p>
                   {question.data_type === "number" ?
-                  <FormField
-                    control={form.control}
-                    name={`questions.${index}.value`}
-                    render={({ field }) => (
-                      <FormItem
-                        className="w-full">
-                        <FormLabel> {question.name} </FormLabel>
-                        <FormControl>
-                          <Input type="number" placeholder="Enter number value" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  /> :
+                  <div>
+                    <FormField
+                        control={form.control}
+                        name={`questions.${index}.question_id`}
+                        defaultValue={question.id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Question Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter question id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    <FormField
+                      control={form.control}
+                      name={`questions.${index}.value`}
+                      render={({ field }) => (
+                        <FormItem
+                          className="w-full">
+                          <FormLabel> {question.name} </FormLabel>
+                          <FormControl>
+                            <Input type="number" placeholder="Enter number value" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div> :
                   question.data_type === "trueOrFalse" ?
-                  <FormField
-                  control={form.control}
-                  name={`questions.${index}.value`}
-                  render={({ field }) => (
-                    <FormItem className="space-y-3">
-                      <FormLabel>{question.name}</FormLabel>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          defaultValue={field.value}
-                          className="flex flex-col space-y-1"
-                        >
-                          <FormItem className="flex items-center space-x-3 space-y-0">
+                  <div>
+                    <FormField
+                        control={form.control}
+                        name={`questions.${index}.question_id`}
+                        defaultValue={question.id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Question Id </FormLabel>
                             <FormControl>
-                              <RadioGroupItem value="true" />
+                              <Input placeholder="Please enter question id" {...field} />
                             </FormControl>
-                            <FormLabel className="font-normal">
-                              True
-                            </FormLabel>
+                            <FormMessage />
                           </FormItem>
-                          <FormItem className="flex items-center space-x-3 space-y-0">
-                            <FormControl>
-                              <RadioGroupItem value="false" />
-                            </FormControl>
-                            <FormLabel className="font-normal">
-                              False
-                            </FormLabel>
-                          </FormItem>
-                        </RadioGroup>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                                /> :
-                  <FormField
+                        )}
+                      />
+                    <FormField
                     control={form.control}
                     name={`questions.${index}.value`}
                     render={({ field }) => (
-                      <FormItem
-                        className="w-full">
-                        <FormLabel> {question.name} </FormLabel>
+                      <FormItem className="space-y-3">
+                        <FormLabel>{question.name}</FormLabel>
                         <FormControl>
-                          <Input placeholder="Enter text value" {...field} />
+                          <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex flex-col space-y-1"
+                          >
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value="true" />
+                              </FormControl>
+                              <FormLabel className="font-normal">
+                                True
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value="false" />
+                              </FormControl>
+                              <FormLabel className="font-normal">
+                                False
+                              </FormLabel>
+                            </FormItem>
+                          </RadioGroup>
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
+                                  />
+                  </div> :
+                  <div>
+                    <FormField
+                        control={form.control}
+                        name={`questions.${index}.question_id`}
+                        defaultValue={question.id}
+                        render={({ field }) => (
+                          <FormItem
+                            className="w-full hidden">
+                            <FormLabel> Question Id </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Please enter question id" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    <FormField
+                      control={form.control}
+                      name={`questions.${index}.value`}
+                      render={({ field }) => (
+                        <FormItem
+                          className="w-full">
+                          <FormLabel> {question.name} </FormLabel>
+                          <FormControl>
+                            <Input placeholder="Enter text value" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                                 }
                 </div>
                 
@@ -173,7 +272,7 @@ const QuestionForm = (props: Props) => {
           <div className="flex justify-end my-3">
                         <Button type="submit"
                           disabled={form.formState.isSubmitting}
-                          className="text-sm text-white bg-blue-500 py-2 px-4 create-button border border-1 border-blue rounded-sm hover:bg-blue-600 w-full">
+                          className="text-sm text-white bg-[#007B51] py-2 px-4 create-button border border-1 border-blue rounded-sm hover:bg-blue-600 w-full">
                           Submit Result
                         </Button>
                       </div>

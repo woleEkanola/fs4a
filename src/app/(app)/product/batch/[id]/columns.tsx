@@ -126,12 +126,22 @@ export const columns: ColumnDef<IResult>[] = [
     }
   },
   {
-    accessorKey: "value",
+    id: "value",
     header: "Value",
+    cell: ({row}) => {
+      const myValue = row.original.value
+      return (
+        <p>{Array.isArray(myValue) ? "arra" : myValue}</p>
+      )
+    }
   },
   {
     accessorKey: "comment",
     header: "Comment",
+  },
+  {
+    accessorKey: "rating",
+    header: "Rating",
   },
   {
     accessorKey: "created_at",

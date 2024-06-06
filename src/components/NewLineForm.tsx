@@ -11,7 +11,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/components/ui/use-toast";
 import z from "zod";
@@ -29,6 +29,7 @@ interface LineFormProps {
 const NewLineForm = (props: LineFormProps) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [multi, setMulti] = useState("")
 
             type TFormData = z.infer<typeof lineSchema>;
 
@@ -106,14 +107,14 @@ const NewLineForm = (props: LineFormProps) => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel> Select Data Type </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value as string}>
+                            <Select onValueChange={(value)=>{field.onChange(value); setMulti(value)}} defaultValue={field.value as string}>
                               <FormControl>
                                 <SelectTrigger>
                                   <SelectValue placeholder="Choose a Data Type" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem key="text" value="text">Text</SelectItem>
+                                <SelectItem key="multiOptions" value="multiOptions">MultiOptions</SelectItem>
                                 <SelectItem key="number" value="number">Number</SelectItem>
                                 <SelectItem key="trueOrFalse" value="trueOrFalse">TrueOrFalse</SelectItem>
                               </SelectContent>
@@ -123,6 +124,145 @@ const NewLineForm = (props: LineFormProps) => {
 
                         )}
                       />
+                      {multi === "multiOptions" && 
+                       <div>
+                         <FormField
+                         control={form.control}
+                         name="options"
+                         render={({ field }) => (
+                           <FormItem
+                             className="w-full">
+                             <FormLabel> Options </FormLabel>
+                             <FormControl>
+                               <Input placeholder="Please enter comma seperated values" {...field} />
+                             </FormControl>
+                             <FormMessage />
+                           </FormItem>
+                         )}
+                        />
+                        <div className=" items-center gap-2 my-2">
+                        <FormField
+                         control={form.control}
+                         name="bad"
+                         render={({ field }) => (
+                           <FormItem
+                             className="w-full">
+                             <FormLabel> Bad </FormLabel>
+                             <FormControl>
+                               <Input placeholder="Please enter comma seperated values" {...field} />
+                             </FormControl>
+                             <FormMessage />
+                           </FormItem>
+                         )}
+                        />
+                        <FormField
+                         control={form.control}
+                         name="good"
+                         render={({ field }) => (
+                           <FormItem
+                             className="w-full">
+                             <FormLabel> Good </FormLabel>
+                             <FormControl>
+                               <Input placeholder="Please enter comma seperated values" {...field} />
+                             </FormControl>
+                             <FormMessage />
+                           </FormItem>
+                         )}
+                        />
+                        <FormField
+                         control={form.control}
+                         name="great"
+                         render={({ field }) => (
+                           <FormItem
+                             className="w-full">
+                             <FormLabel> Great </FormLabel>
+                             <FormControl>
+                               <Input placeholder="Please enter comma seperated values" {...field} />
+                             </FormControl>
+                             <FormMessage />
+                           </FormItem>
+                         )}
+                        />
+                        </div>
+                       </div> }
+
+                     {multi === "number" && 
+                     <div className="flex gap-2 items-center">
+                      <FormField
+                       control={form.control}
+                       name="great"
+                       render={({ field }) => (
+                         <FormItem
+                           className="w-full">
+                           <FormLabel> Great </FormLabel>
+                           <FormControl>
+                             <Input  placeholder="Max bad" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>
+                       )}
+                     />
+                     <FormField
+                       control={form.control}
+                       name="good"
+                       render={({ field }) => (
+                         <FormItem
+                           className="w-full">
+                           <FormLabel> Good </FormLabel>
+                           <FormControl>
+                             <Input placeholder="Max good" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>
+                       )}
+                     />
+                     <FormField
+                       control={form.control}
+                       name="bad"
+                       render={({ field }) => (
+                         <FormItem
+                           className="w-full">
+                           <FormLabel> Bad </FormLabel>
+                           <FormControl>
+                             <Input  placeholder="Max great" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>
+                       )}
+                     />
+                     </div> }
+                     {multi === "trueOrFalse" && 
+                      <div className="flex items-center gap-2">
+                        <FormField
+                       control={form.control}
+                       name="great"
+                       render={({ field }) => (
+                         <FormItem
+                           className="w-full">
+                           <FormLabel> Great </FormLabel>
+                           <FormControl>
+                             <Input  placeholder="Max great" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>
+                       )}
+                     />
+                     <FormField
+                       control={form.control}
+                       name="bad"
+                       render={({ field }) => (
+                         <FormItem
+                           className="w-full">
+                           <FormLabel> Bad </FormLabel>
+                           <FormControl>
+                             <Input placeholder="Max great" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>
+                       )}
+                     />
+                      </div>
+                     }
                       <FormField
                         control={form.control}
                         name="description"

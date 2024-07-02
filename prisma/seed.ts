@@ -282,8 +282,9 @@ async function seedDev () {
     await seedPermissionsAndRoles();
     await seedUsers();
     await seedProducts();
-    seedLines();
-    seedTests();
+    await seedTests();
+    await seedLines();
+
   } catch (error) {
     console.error("Error seeding data:", error);
   } finally {

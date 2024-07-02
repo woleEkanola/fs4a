@@ -18,7 +18,7 @@ export function cn (...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function evaluateResultRating(data_type: string, bad: string, good: string, great: string, value: string): string {
+export function evaluateResultRating(data_type: string, great: string, good: string, bad: string, value: string): string {
 
   if (data_type === "number") {
     const lineValueAsNumber = parseFloat(value);
@@ -30,15 +30,13 @@ export function evaluateResultRating(data_type: string, bad: string, good: strin
       throw new Error("Invalid number format");
     }
 
-    if (lineValueAsNumber < badThreshold) {
-      return "bad";
-    } else if (lineValueAsNumber >= greatThreshold) {
+    if (lineValueAsNumber <= greatThreshold) {
       return "great";
-    } else if (lineValueAsNumber >= goodThreshold) {
-      return "great";
-    } else if (lineValueAsNumber >= badThreshold) {
+    } else if (lineValueAsNumber >= greatThreshold && lineValueAsNumber < goodThreshold) {
       return "good";
-    }
+    } else if (lineValueAsNumber > goodThreshold) {
+      return "bad";
+    } 
   }
   
   if (data_type === "trueOrFalse") {

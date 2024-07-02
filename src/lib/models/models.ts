@@ -34,6 +34,7 @@ export interface IBatch extends IBase {
 export interface IProduct extends IBase {
   name: string;
   description: string;
+  image: string;
   batch: IBatch[];
 }
 

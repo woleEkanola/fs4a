@@ -148,7 +148,7 @@ export default function AppPage () {
   return (
     <div style={{backgroundColor: ""}} className="">
       <div style={sytles1} className="flex justify-between items-center px-6">
-        <p>Hello Elvis</p>
+        <p>Hello</p>
         <div className="flex gap-4">
           <div className="flex">
             <div className="flex justify-end items-end float-right mx-5 my-2 overflow-hidden">
@@ -193,7 +193,7 @@ export default function AppPage () {
       </div>
       <div className="flex gap-4 overflow-x-scroll" style={{marginBlock: "20px"}}>
         {products.map(product => {
-         return <ProductComponent name={product.name} id={product.id} />
+         return <ProductComponent name={product.name} id={product.id} image={product.image} />
         })}
       </div>
       <div style={{marginBlock: "30px", boxShadow: "1px 1px 2px 2px #ccc", padding: "10px"}}>

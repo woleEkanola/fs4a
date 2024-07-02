@@ -213,9 +213,9 @@ const NewResultForm = (props: ResultFormProps) => {
                                         <FormControl>
                                           <Select
                                             placeholder="Select items"
-                                            options={line.options.split(", ").map((item) => ({
-                                              value: item,
-                                              label: item
+                                            options={line.options?.split(",").map((item) => ({
+                                              value: item.trim(),
+                                              label: item.trim()
                                             }))}
                                             isMulti={true}
                                             onChange={(selectedOptions) => {

@@ -12,6 +12,10 @@ export async function DELETE (
     data: { deleted_at: new Date() },
   });
 
+  if (!deletedResult) {
+    return NextResponse.json("result not found", { status: 400 });
+  }
+
   return NextResponse.json(deletedResult);
 }
 

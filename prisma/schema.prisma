@@ -87,6 +87,7 @@ model Product {
   id            String    @id @default(uuid())
   name          String
   description   String?
+  image         String?
   batch         Batch[]
   result        Result[]
   feedbackResponse FeedbackResponse[]

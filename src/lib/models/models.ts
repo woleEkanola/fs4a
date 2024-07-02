@@ -34,6 +34,7 @@ export interface IBatch extends IBase {
 export interface IProduct extends IBase {
   name: string;
   description: string;
+  image: string;
   batch: IBatch[];
 }
 
@@ -54,6 +55,10 @@ export interface ILine extends IBase {
   description: string;
   data_type: string;
   test_id: string;
+  options: string;
+  good: string;
+  bad: string;
+  great: string;
 }
 
 export interface IQuestion extends IBase {
@@ -70,7 +75,8 @@ export interface IResult extends IBase {
   test: ITest;
   line: ILine;
   product_id: string;
-  value: string;
+  rating: string;
+  value: string | [];
   comment?: string;
 }
 

@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Aflatoxin",
+        "description": "Aflatoxin test"
+    },
+    {
+        "name": "E.coli",
+        "description": "E.coli test"
+    },
+    {
+        "name": "Polyaromatic Hydrocarbon",
+        "description": "Polyaromatic Hydrocarbon test"
+    },
+    {
+        "name": "Heavy Metal",
+        "description": "Heavy Metal test"
+    }
+]

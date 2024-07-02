@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { resultSchema } from "@/lib/models/validation-schema";
+import { evaluateResultRating } from "@/lib/utils";
 
 export async function GET () {
   try {
@@ -25,6 +26,10 @@ export async function POST (req: NextRequest) {
     const results = [];
 
     for (const line of validation.data.lines) {
+      const currentLine = await prisma.line.findUnique({where: {id: line.line_id}})
+      if (!currentLine) {
+        return NextResponse.json({ error: "Line was not found" }, { status: 400 });
+      }
       const result = await prisma.result.create({
         data: {
           product_id: validation.data.product_id,
@@ -32,6 +37,7 @@ export async function POST (req: NextRequest) {
           batch_id: validation.data.batch_id,
           line_id: line.line_id,
           value: line.value,
+          rating: evaluateResultRating(currentLine.data_type, currentLine.great!, currentLine.good!, currentLine.bad!, line.value),
           comment: line.comment ?? "No comments"
         }
       });

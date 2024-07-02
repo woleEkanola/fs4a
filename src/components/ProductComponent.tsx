@@ -1,22 +1,19 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import React from 'react'
 import { Button } from "./ui/button";
-import productImg from '../assets/imgs/cartimg2.jpg'
-import productImg2 from '../assets/imgs/cartImg.jpg'
-import Image, { ImageProps } from 'next/image';
-import { StaticImport } from 'next/dist/shared/lib/get-img-props';
 import RunTestForm from "./RunTestForm";
 import Link from "next/link";
 
 type Props = {
   name: string;
   id: string;
+  image: string;
 }
 
 const ProductComponent = (props: Props) => {
   return (
     <div style={{width: "200px", borderRadius: "18px", marginBlock: "16px"}}>
-      <Image src={productImg} alt='prodImg' style={{width: "252px", borderRadius: "18px 18px 0px 0px"}}  />
+      <img src={props.image} alt='prodImg' style={{width: "252px", height: "170px", objectFit: "cover", borderRadius: "18px 18px 0px 0px"}}  />
 
       <div className='flex flex-col gap-2' style={{ padding: "16px", backgroundColor: "#ECFFF8"}}>
       <p style={{ top: 6, left: 6, color: "#18BA83", fontWeight: "bold"}}>{props.name}</p>

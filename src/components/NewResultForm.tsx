@@ -8,11 +8,12 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select as Selecter, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React, { useEffect, useState } from "react";
+import Select from "react-select";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/components/ui/use-toast";
 import z from "zod";
@@ -113,7 +114,7 @@ const NewResultForm = (props: ResultFormProps) => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel> Select Test </FormLabel>
-                            <Select onValueChange={(val)=>{field.onChange(val); setTestId(val);}} defaultValue={field.value as string}>
+                            <Selecter onValueChange={(val)=>{field.onChange(val); setTestId(val);}} defaultValue={field.value as string}>
                               <FormControl>
                                 <SelectTrigger>
                                   <SelectValue placeholder="Choose a test" />
@@ -126,7 +127,7 @@ const NewResultForm = (props: ResultFormProps) => {
                                   );
                                 })}
                               </SelectContent>
-                            </Select>
+                            </Selecter>
                             <FormMessage />
                           </FormItem>
 
@@ -160,7 +161,7 @@ const NewResultForm = (props: ResultFormProps) => {
                                     render={({ field }) => (
                                       <FormItem
                                         className="w-full">
-                                        <FormLabel> {line.name} </FormLabel>
+                                        <FormLabel> {line.name}</FormLabel>
                                         <FormControl>
                                           <Input type="number" placeholder="Enter number value" {...field} />
                                         </FormControl>
@@ -202,21 +203,32 @@ const NewResultForm = (props: ResultFormProps) => {
                                       <FormMessage />
                                     </FormItem>
                                   )}
-                                /> :
-                                  <FormField
+                                /> : line.data_type === "multiOptions" ?
+                                <FormField
                                     control={form.control}
                                     name={`lines.${index}.value`}
-                                    render={({ field }) => (
-                                      <FormItem
-                                        className="w-full">
-                                        <FormLabel> {line.name} </FormLabel>
+                                    render={(field) => (
+                                      <FormItem>
+                                        <FormLabel>{line.name}</FormLabel>
                                         <FormControl>
-                                          <Input placeholder="Enter text value" {...field} />
+                                          <Select
+                                            placeholder="Select items"
+                                            options={line.options?.split(",").map((item) => ({
+                                              value: item.trim(),
+                                              label: item.trim()
+                                            }))}
+                                            isMulti={true}
+                                            onChange={(selectedOptions) => {
+                                              const selectedValues = selectedOptions.map(option => option.value).join(', ');
+                                              field.field.onChange(selectedValues);
+                                            }}
+                                          />
                                         </FormControl>
                                         <FormMessage />
                                       </FormItem>
                                     )}
                                   />
+                              : null
                                 }
                               
                               <FormField

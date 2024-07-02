@@ -28,6 +28,10 @@ export async function POST (req: NextRequest) {
         description: validation.data.description,
         data_type: validation.data.data_type,
         test_id: validation.data.test_id,
+        options: validation.data.options,
+        good: validation.data.good,
+        bad: validation.data.bad,
+        great: validation.data.great,
       }
     });
 

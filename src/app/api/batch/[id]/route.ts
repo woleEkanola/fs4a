@@ -45,7 +45,7 @@ export async function POST (req: NextRequest, { params }: { params: { id: string
       return NextResponse.json({ error: "Batch Id not found" }, { status: 400 });
     }
 
-    const batch = await prisma.batch.findFirst({ where: { id: id }, include: { result: {include: {test: true, product: true, line: true}}} });
+    const batch = await prisma.batch.findFirst({ where: { id: id }, include: { result: {where: { deleted_at: null }, include: {test: true, product: true, line: true}}} });
 
     return NextResponse.json(batch);
   } catch (error) {

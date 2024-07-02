@@ -1,0 +1,10 @@
+[
+    {
+        "name": " PPB (Part Per Billion)",
+        "data_type": "number",
+        "description": "Aflatoxin sub-test",
+        "great": "15",
+        "good": "20",
+        "bad": "25"
+    }
+]

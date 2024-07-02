@@ -4,6 +4,7 @@ import { PrismaClient } from "@prisma/client";
 import { parseArgs } from "node:util";
 import { USER_ROLES } from "@/lib/constants";
 import bcrypt from "bcryptjs";
+import { ILine, IProduct, ITest } from "@/lib/models/models";
 
 const prisma = new PrismaClient();
 const config: ParseArgsConfig = { options: { environment: { type: "string" } } };
@@ -205,10 +206,84 @@ async function seedPermissionsAndRoles () {
   console.log("Roles seeding complete");
 }
 
+async function seedProducts () {
+  const file = await fs.readFile("./prisma/seed-data/dev/products.json", "utf-8");
+  const data = JSON.parse(file) as Omit<IProduct, "id" | "created_at" | "updated_at" | "deleted_at">[];
+
+  for (const item of data) {
+    const existingProduct = await prisma.product.findFirst({ where: { name: item.name } });
+
+    if(!existingProduct) {
+      await prisma.product.create({
+        data: {
+          name: item.name,
+          description: item.description,
+          image: item.image
+        }
+      });
+    }
+  }
+
+  console.log("Products seeding complete");
+}
+
+async function seedTests () {
+  const file = await fs.readFile("./prisma/seed-data/dev/tests.json", "utf-8");
+  const data = JSON.parse(file) as Omit<ITest, "id" | "created_at" | "updated_at" | "deleted_at">[];
+
+  for (const item of data) {
+    const existingTest = await prisma.test.findFirst({ where: { name: item.name } });
+
+    if(!existingTest) {
+      await prisma.test.create({
+        data: {
+          name: item.name,
+          description: item.description,
+        }
+      });
+    }
+  }
+
+  console.log("Tests seeding complete");
+}
+
+async function seedLines () {
+  const file = await fs.readFile("./prisma/seed-data/dev/lines.json", "utf-8");
+  const data = JSON.parse(file) as Omit<ILine, "id" | "created_at" | "updated_at" | "deleted_at">[];
+  const afflatoxinTest = await prisma.test.findFirst({where: {name: "Aflatoxin"}})
+
+  if(!afflatoxinTest){
+    console.log("Afflatoxin test not found")
+  }
+
+  for (const item of data) {
+    const existingLine = await prisma.line.findFirst({ where: { name: item.name } });
+
+    if(!existingLine) {
+      await prisma.line.create({
+        data: {
+          name: item.name,
+          description: item.description,
+          test_id: afflatoxinTest?.id as string,
+          data_type: item.data_type,
+          great: item.great,
+          good: item.good,
+          bad: item.bad
+        }
+      });
+    }
+  }
+
+  console.log("Tests seeding complete");
+}
+
 async function seedDev () {
   try {
     await seedPermissionsAndRoles();
     await seedUsers();
+    await seedProducts();
+    seedLines();
+    seedTests();
   } catch (error) {
     console.error("Error seeding data:", error);
   } finally {

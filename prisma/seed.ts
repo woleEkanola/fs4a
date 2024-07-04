@@ -302,6 +302,10 @@ async function seedDev () {
 async function seedProd () {
   try {
     await seedPermissionsAndRoles();
+    await seedUsers();
+    await seedProducts();
+    await seedTests();
+    await seedLines();
   } catch (error) {
     console.error("Error seeding data:", error);
   } finally {

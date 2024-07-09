@@ -148,7 +148,7 @@ export default function AppPage () {
   return (
     <div style={{backgroundColor: ""}} className="">
       <div style={sytles1} className="flex justify-between items-center px-6">
-        <p>Hello</p>
+        <p>Welcome</p>
         <div className="flex gap-4">
           <div className="flex">
             <div className="flex justify-end items-end float-right mx-5 my-2 overflow-hidden">

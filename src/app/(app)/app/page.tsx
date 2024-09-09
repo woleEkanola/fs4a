@@ -16,7 +16,6 @@ import NewProductForm from "@/components/NewProductForm";
 import NewTestForm from "@/components/NewTestForm";
 import { LuBackpack, LuHome, LuTestTube } from "react-icons/lu";
 
-
 export default function AppPage () {
   // const session = await auth();
   const [products, setProducts] = useState<IProduct[]>([])

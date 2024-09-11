@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useToast } from "@/components/ui/use-toast";
 import z from "zod";
@@ -34,6 +34,10 @@ const RunTestForm = (props: ResultFormProps) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const router = useRouter();
+
+  useEffect(()=> {
+    console.error("payload: ", props.productId)
+  }, [])
 
   const {data: batchData, isLoading, isFetched } = useQuery({
     queryKey: [QUERY_KEY.GET_LATEST_BATCH],
@@ -87,6 +91,7 @@ const RunTestForm = (props: ResultFormProps) => {
             const form = useForm<TFormData>({ resolver: zodResolver(resultSchema) });
 
             const onSubmit = async (input: TFormData) => {
+              console.error('result payload: ', input)
               const { data, error, validationErrors } = await createResult(input);
 
               if (data) {
@@ -125,7 +130,7 @@ const RunTestForm = (props: ResultFormProps) => {
               )
             }
             
-            if(isFetched && batchId !== "") return (
+            if(batchId !== "") return (
               <div className="">
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error(error))} className="form mt-5">
@@ -256,20 +261,45 @@ const RunTestForm = (props: ResultFormProps) => {
                                     </FormItem>
                                   )}
                                 /> :
-                                  <FormField
-                                    control={form.control}
-                                    name={`lines.${index}.value`}
-                                    render={({ field }) => (
-                                      <FormItem
-                                        className="w-full">
-                                        <FormLabel> {line.name} </FormLabel>
+                                <FormField
+                                  control={form.control}
+                                  name={`lines.${index}.value`}
+                                  render={({ field }) => (
+                                    <FormItem>
+                                      <FormLabel> Select Option </FormLabel>
+                                      <Select onValueChange={field.onChange} defaultValue={field.value as string}>
                                         <FormControl>
-                                          <Input placeholder="Enter text value" {...field} />
+                                          <SelectTrigger>
+                                            <SelectValue placeholder="Choose an option" />
+                                          </SelectTrigger>
                                         </FormControl>
-                                        <FormMessage />
-                                      </FormItem>
-                                    )}
-                                  />
+                                        <SelectContent>
+                                          {line.options.split(",").map((test) => {
+                                            return (
+                                              <SelectItem key={test} value={test}>{test}</SelectItem>
+                                            );
+                                          })}
+                                        </SelectContent>
+                                      </Select>
+                                      <FormMessage />
+                                    </FormItem>
+
+                                  )}
+                                />
+                                  // <FormField
+                                  //   control={form.control}
+                                  //   name={`lines.${index}.value`}
+                                  //   render={({ field }) => (
+                                  //     <FormItem
+                                  //       className="w-full">
+                                  //       <FormLabel> {line.name} </FormLabel>
+                                  //       <FormControl>
+                                  //         <Input placeholder="Enter text value" {...field} />
+                                  //       </FormControl>
+                                  //       <FormMessage />
+                                  //     </FormItem>
+                                  //   )}
+                                  // />
                                 }
                               
                               <FormField

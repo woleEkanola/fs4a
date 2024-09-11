@@ -1,17 +1,22 @@
 [
     {
-        "name": "Fish",
+        "name": "Catfish-Aquaponic",
         "Description": "",
         "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1719902072/hnp5lxklvxjuesrlpvwc.jpg"
     },
     {
-        "name": "Leafy Green",
-        "Description": "Vegetable",
-        "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1719908500/nw3qmzy3s7p9xogpgbbj.jpg"
+        "name": "Catfish-Conventional-Aquaculture",
+        "Description": "",
+        "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965201/pyk9ekatlderuhyrttsb.png"
     },
     {
-        "name": "Fish Feed",
+        "name": "Vegetables-Aquaponic",
         "Description": "",
-        "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1719902071/u5rlszvpha7htqybmipt.jpg"
+        "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965812/szg4wgehw4nayh3cdgsa.png"
+    },
+    {
+        "name": "Vegetables-Horticulture",
+        "Description": "",
+        "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965201/eehfgy8k6dh3dnvyhv84.png"
     }
 ]

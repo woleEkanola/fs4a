@@ -3,7 +3,7 @@ import React from 'react';
 
 const HeroConvention = () => {
   return (
-    <div className="bg-[#f4f5f0] py-10 px-24">
+    <div className="bg-[#f4f5f0] py-10 px-5 lg:px-24">
       <div className=" mx-auto flex flex-col md:flex-row items-start ">
       
         <div className="md:w-1/2">

@@ -30,21 +30,17 @@ export function evaluateResultRating(data_type: string, great: string, good: str
       throw new Error("Invalid number format");
     }
 
-    if (lineValueAsNumber <= greatThreshold) {
-      return "great";
-    } else if (lineValueAsNumber >= greatThreshold && lineValueAsNumber < goodThreshold) {
-      return "good";
-    } else if (lineValueAsNumber > goodThreshold) {
+    if (lineValueAsNumber >= badThreshold) {
       return "bad";
+    } else if (lineValueAsNumber >= goodThreshold && lineValueAsNumber < badThreshold) {
+      return "good";
+    } else if (lineValueAsNumber <= greatThreshold) {
+      return "great";
     } 
   }
   
   if (data_type === "trueOrFalse") {
-    if (value.toLowerCase() === great.toLowerCase()) {
-      return "great";
-    } else {
-      return "bad";
-    }
+    return value
   }
   
   if (data_type === "multiOptions") {
@@ -66,3 +62,14 @@ export function evaluateResultRating(data_type: string, great: string, good: str
 
   return "unknown";
 }
+
+export const isStringDigit = (value: string): boolean => {
+  return /^\d+$/.test(value); // Regular expression to check if the string contains only digits
+};
+
+export const convertToNumber = (value: string): number | null => {
+  if (isStringDigit(value)) {
+    return Number(value); // Convert the string to a number
+  }
+  return null; // Return null if it's not a valid digit
+};

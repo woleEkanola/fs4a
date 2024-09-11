@@ -10,13 +10,12 @@ const Hero = () => {
       }}
     >
        <div className="absolute top-0 left-0 w-full h-full bg-green-500 opacity-5 z-0"></div>
-      <h2 className="text-5xl font-extrabold text-white py-2 rounded-md mb-4 max-w-[40%] ">
-        Empowering Food 
-        Safety Across 
+      <h2 className="text-4xl lg:text-5xl font-extrabold text-white py-2 rounded-md mb-4 lg:max-w-[40%] ">
+        Empowering Food Safety Across 
         Africa's Markets
       </h2>
-      <p className="text-white mb-6 text-2xl">
-        Promoting Food Safety Culture <br />
+      <p className="text-white mb-6 text-xl lg:text-2xl">
+        Promoting Food Safety Culture
         from Farm to Market
       </p>
       <Button className="rounded-lg text-green-500 bg-white ">

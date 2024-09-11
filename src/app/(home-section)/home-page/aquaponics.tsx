@@ -15,7 +15,7 @@ const HeroPage = () => {
           className=""
         />
       </div>
-      <div className="flex-1 w-full h-80 bg-[#f4f5f0] p-10   flex flex-col justify-center text-start py-7">
+      <div className="flex-1 w-full h-80 bg-[#f4f5f0] p-4 lg:p-10 flex flex-col justify-center text-start py-7">
         <p className="text-green-500 text-sm font-semibold ">USE CASE (UC) 3</p>
         <h1 className="text-green-900 text-xl md:text-2xl font-bold leading-tight mb-4">
           Aquaponics (Fish) Value Chain

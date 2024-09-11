@@ -36,6 +36,7 @@ export interface IProduct extends IBase {
   description: string;
   image: string;
   batch: IBatch[];
+  result: IResult[];
 }
 
 export interface ITest extends IBase {

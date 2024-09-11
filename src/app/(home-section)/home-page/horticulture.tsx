@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 const VegetationConvention = () => {
   return (
-         <div className='py-10 px-24'>
+         <div className='py-10 px-5 lg:px-24'>
           <div className='max-w-7xl mx-auto flex flex-col md:flex-row items-start space-y-10 md:space-y-0 md:space-x-10'>
           <div className="md:w-2/3">
           <div className="flex items-center space-x-2">

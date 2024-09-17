@@ -210,19 +210,22 @@ async function seedProducts () {
   const file = await fs.readFile("./prisma/seed-data/dev/products.json", "utf-8");
   const data = JSON.parse(file) as Omit<IProduct, "id" | "created_at" | "updated_at" | "deleted_at">[];
 
-  for (const item of data) {
-    const existingProduct = await prisma.product.findFirst({ where: { name: item.name } });
-
-    if(!existingProduct) {
-      await prisma.product.create({
-        data: {
-          name: item.name,
-          description: item.description,
-          image: item.image
-        }
-      });
-    }
-  }
+for (const item of data) {
+  await prisma.product.upsert({
+    where: { name: item.name },
+    update: {
+      description: item.description,
+      image: item.image,
+      slug: item.slug,
+    },
+    create: {
+      name: item.name,   
+      description: item.description,
+      image: item.image,
+      slug: item.slug,
+    },
+  });
+}
 
   console.log("Products seeding complete");
 }

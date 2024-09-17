@@ -85,11 +85,12 @@ model PermissionRole {
 
 model Product {
   id            String    @id @default(uuid())
-  name          String
+  name          String    @unique
   description   String?
   image         String?
   batch         Batch[]
   result        Result[]
+  slug          String?
   feedbackResponse FeedbackResponse[]
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt

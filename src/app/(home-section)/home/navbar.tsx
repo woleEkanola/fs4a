@@ -105,15 +105,6 @@ const Navbar = () => {
           )}
         </div>
         <p className='cursor-pointer'>Contact Us</p>
-        <div className='flex-shrink-0'>
-          <Image 
-            src="/cart.png"
-            alt='Cart'
-            width={15} 
-            height={15}
-            className='cursor-pointer'
-          />
-        </div>
       </div>
       <div className='flex sm:hidden w-full justify-between items-center'>
         <button onClick={toggleMobileMenu} className='text-gray-600 text-lg'>

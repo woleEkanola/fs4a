@@ -11,13 +11,7 @@ const Footer = () => {
       <div className='flex flex-col md:flex-row justify-between gap-8'>
        
         <div className='md:w-1/4'>
-          <Image 
-            src="/Link.png"
-            alt='Logo'
-            width={90}
-            height={60}
-            className='object-contain '
-          />
+          <h2 className='text-2xl text-white font-bold font-manrope'>FS4ALL</h2>
           <p className='text-white max-w-56 mt-5 text-sm'>
             FS4Africa is a wholly owned indigenous Nigeria company focusing on improving the food safety production of Africa.
           </p>

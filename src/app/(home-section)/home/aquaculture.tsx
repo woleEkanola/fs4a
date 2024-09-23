@@ -8,7 +8,7 @@ const HeroConvention = () => {
       
         <div className="md:w-1/2">
           <Image
-            src="/truq.png"
+            src="/waterplant.jpg"
             alt="Aquaculture System"
             width={400}
             height={350}

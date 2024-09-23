@@ -39,15 +39,15 @@ const HeroVegetation = () => {
             <Image
               src="/vegetation.png"
               alt="Aquaculture System"
-              width={250}
-              height={100}
+              width={200}
+              height={30}
               className="rounded-lg"
             />
             <Image
-              src="/green.png"
+              src="/truq.png"
               alt="Aquaculture System"
-              width={250}
-              height={100}
+              width={300}
+              height={300}
               className="rounded-lg"
             />
           </div>
@@ -59,10 +59,10 @@ const HeroVegetation = () => {
         </div>
         <div className="md:w-1/3 flex justify-center mt-6 md:mt-16">
           <Image
-            src="/hydroponics-system-planting-vegetables-herbs-without-using-soil-health 3.png"
+            src="/growingplant.jpg"
             alt="Aquaculture System"
             width={300}
-            height={400}
+            height={500}
             className="rounded-lg object-cover h-auto"
           />
         </div>

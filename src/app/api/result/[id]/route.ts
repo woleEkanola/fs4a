@@ -22,7 +22,7 @@ export async function DELETE (
 export async function POST (req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
-    const result = await prisma.result.findFirst({ where: { id: id } });
+    const result = await prisma.result.findFirst({ where: { id: id }, include: {line: true} });
 
     return NextResponse.json(result);
   } catch (error) {

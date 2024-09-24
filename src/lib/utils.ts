@@ -1,22 +1,20 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ILine } from "./models/models";
-import { Result } from "@prisma/client";
-import prisma from "./prisma";
+import { getSingleProduct } from "./api-calls";
 
-interface Line {
-  value: string;
+interface ITestResult {
+  failing_test: number;
+  passing_test: number;
+  threshold: number;
 }
 
-interface TLine {
-  data_type: string;
-  great: string;
-  good: string;
-  bad: string;
-  value: string;
+interface TestResult {
+  testName: string;
+  failing_test: number;
+  passing_test: number;
+  summary: string; 
+  threshold: number
 }
-
-
 
 
 export function cn (...inputs: ClassValue[]) {
@@ -79,67 +77,58 @@ export const convertToNumber = (value: string): number | null => {
   return null; // Return null if it's not a valid digit
 };
 
+export const calculateTestResult = async (result_id: string): Promise<TestResult[]> => {
+  const { data: product, error: productError } = await getSingleProduct(result_id);
 
+  if (productError) {
+    console.error("calculate Test Error: " + productError);
+  }
 
-export interface ITestResult {
-  failing_test: number;
-  passing_test: number;
-}
-
-export const calculateTestResult = async (result_id: string): Promise<ITestResult> => {
-  let failed_test = 0;
-  let passed_test = 0;
-
-  const result = await prisma.result.findUnique({
-    where: {
-      id: result_id,
-    },
-    include: {
-      line: true,
-    },
-  });
-
-  if (!result || !result.line) {
+  if (!product || !product.result) {
     throw new Error("Result or Line not found");
   }
 
- 
-  if (result.line.data_type === "number") {
-    if (result.line.good || result.line.great) {
-      passed_test += 1;
+  const testResults: Record<string, ITestResult> = {};
+
+  for (const item of product.result) {
+    const testName = item.test.name;
+    const threshold = item.test.resultThreshold;
+
+    if (!testResults[testName]) {
+      testResults[testName] = { failing_test: 0, passing_test: 0, threshold: threshold };
     }
-    if (result.line.bad) {
-      failed_test += 1;
+
+    if (item.line.data_type === "trueOrFalse") {
+      if (item.rating === "true") {
+        testResults[testName].passing_test += 1;
+      }
+      if (item.rating === "false") {
+        testResults[testName].failing_test += 1;
+      }
+    }
+
+    if (item.line.data_type === "multiOptions" || item.line.data_type === "number") {
+      if (item.rating === "good" || item.rating === "great") {
+        testResults[testName].passing_test += 1;
+      }
+      if (item.rating === "bad") {
+        testResults[testName].failing_test += 1;
+      }
     }
   }
 
-  if (result.line.data_type === "trueOrFalse") {
-    if (result.value === "yes") {
-      passed_test += 1;
-    }
-    if (result.value === "no") {
-      failed_test += 1;
-    }
-  }
+  const resultArray: TestResult[] = Object.entries(testResults).map(([testName, { failing_test, passing_test, threshold }]) => {
+    const summary = passing_test >= threshold ? 'passed' : 'failed';
 
-  if (result.line.data_type === "multiOptions") {
-    if (result.value === "good" || result.value === "great") {
-      passed_test += 1;
-    }
-    if (result.value === "bad") {
-      failed_test += 1;
-    }
-  }
+    return {
+      testName,
+      failing_test,
+      passing_test,
+      summary,
+      threshold
+    };
+  });
 
- 
-  const finalResult: ITestResult = {
-    failing_test: failed_test,
-    passing_test: passed_test,
-  };
-
-  return finalResult;
+  return resultArray;
 };
-
-
-
 

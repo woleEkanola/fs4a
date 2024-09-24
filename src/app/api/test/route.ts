@@ -22,7 +22,7 @@ export async function POST (req: NextRequest) {
       return NextResponse.json({ error: validation.error.issues }, { status: 400 });
     }
 
-    const test = await prisma.test.create({ data: { name: validation.data.name, description: validation.data.description } });
+    const test = await prisma.test.create({ data: { name: validation.data.name, description: validation.data.description, resultThreshold: validation.data.resultThreshold } });
 
     return NextResponse.json(test);
   } catch (error) {

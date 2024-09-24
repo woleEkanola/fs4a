@@ -91,7 +91,7 @@ const NewTestForm = () => {
                             className="w-full">
                             <FormLabel> Result Threshold </FormLabel>
                             <FormControl>
-                              <Input placeholder="Please enter result threshold" {...field} />
+                              <Input type="number" placeholder="Please enter result threshold" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

@@ -43,6 +43,7 @@ export interface IProduct extends IBase {
 export interface ITest extends IBase {
   name: string;
   description: string;
+  resultThreshold:number;
   lines: ILine[];
 }
 

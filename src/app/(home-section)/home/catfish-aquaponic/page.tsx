@@ -2,16 +2,20 @@
 import FormatDate from "@/components/FormatDate";
 import StarComponent from "@/components/StarComponent";
 import { getSingleProductByname } from "@/lib/api-calls";
-import { IProduct } from "@/lib/models/models";
+import { IProduct, IResult } from "@/lib/models/models";
 import { QUERY_KEY } from "@/lib/rbac";
-import { convertToNumber, isStringDigit } from "@/lib/utils";
+import { calculateTestResult, ITestResult } from "@/lib/utils";
+
 import { useQuery } from "@tanstack/react-query";
+import { Calculator } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
 
 const CatFishAquaponic = ()=> {
     const [product, setProduct] = useState<IProduct>()
+    const [testResult, setTestResult] = useState<ITestResult | null>(null);
+    
 
     const { isLoading } = useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
@@ -32,13 +36,24 @@ const CatFishAquaponic = ()=> {
     
           if (data) {
             setProduct(data);
+            console.log(data.result,"++++++++++++++++++++++++")
+            if (data.result.length > 0) {
+              const resultId = data.result[0].id; 
+              console.log("Calculated result:", "***************************12233");
+              console.log("Result ID:", resultId);
+              const calResult = await calculateTestResult(resultId);
+        
+              setTestResult(calResult); 
+            }
           }
-    
+        
           return data;
-        },
+          }
       });
 
-    if(product){ return (
+    if(product)
+    
+      { return (
         <section className="px-4 font-manrope">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
@@ -64,7 +79,27 @@ const CatFishAquaponic = ()=> {
         <div>
           <p className="font-semibold text-xl ml-4 mt-4">Results:</p>
           <div className="" style={{paddingInline: "10px", paddingBlock: "5px", overflowY: "scroll", height: "250px", boxShadow: "1px 1px 2px 2px #ccc", marginBlock: "10px",  overflowX: "hidden" }}>
-            {product.result.map((result, index) => (
+          <div>
+            {testResult ? (
+              <>
+                <p>Passed Tests: {testResult.passing_test}</p>
+                <p>Failed Tests: {testResult.failing_test}</p>
+              </>
+            ) : (
+              <p>No test results available</p>
+            )}
+          </div>
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+            {/* {product.result.map((result, index) => (
               <div key={index} className=" grid grid-cols-2 gap-2 my-4" style={{boxShadow: "1px 1px 2px #ccc", padding: "10px"}}>
                 <div>
                   <p className="font-bold">{result.line.name}</p>
@@ -110,7 +145,7 @@ const CatFishAquaponic = ()=> {
                         </p>
                 }
               </div>
-            ))}
+            ))} */}
             
             </div>
           </div>

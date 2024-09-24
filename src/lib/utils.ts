@@ -1,6 +1,8 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ILine } from "./models/models";
+import { Result } from "@prisma/client";
+import prisma from "./prisma";
 
 interface Line {
   value: string;
@@ -13,6 +15,9 @@ interface TLine {
   bad: string;
   value: string;
 }
+
+
+
 
 export function cn (...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -73,3 +78,68 @@ export const convertToNumber = (value: string): number | null => {
   }
   return null; // Return null if it's not a valid digit
 };
+
+
+
+export interface ITestResult {
+  failing_test: number;
+  passing_test: number;
+}
+
+export const calculateTestResult = async (result_id: string): Promise<ITestResult> => {
+  let failed_test = 0;
+  let passed_test = 0;
+
+  const result = await prisma.result.findUnique({
+    where: {
+      id: result_id,
+    },
+    include: {
+      line: true,
+    },
+  });
+
+  if (!result || !result.line) {
+    throw new Error("Result or Line not found");
+  }
+
+ 
+  if (result.line.data_type === "number") {
+    if (result.line.good || result.line.great) {
+      passed_test += 1;
+    }
+    if (result.line.bad) {
+      failed_test += 1;
+    }
+  }
+
+  if (result.line.data_type === "trueOrFalse") {
+    if (result.value === "yes") {
+      passed_test += 1;
+    }
+    if (result.value === "no") {
+      failed_test += 1;
+    }
+  }
+
+  if (result.line.data_type === "multiOptions") {
+    if (result.value === "good" || result.value === "great") {
+      passed_test += 1;
+    }
+    if (result.value === "bad") {
+      failed_test += 1;
+    }
+  }
+
+ 
+  const finalResult: ITestResult = {
+    failing_test: failed_test,
+    passing_test: passed_test,
+  };
+
+  return finalResult;
+};
+
+
+
+

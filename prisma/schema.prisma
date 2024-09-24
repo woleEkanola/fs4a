@@ -118,15 +118,16 @@ model Batch {
 }
 
 model Test {
-  id            String    @id @default(uuid())
-  name          String
-  description   String?
-  comment       String?
-  lines         Line[]
-  result        Result[]
-  created_at    DateTime  @default(now())
-  updated_at    DateTime  @updatedAt
-  deleted_at    DateTime?
+  id              String    @id @default(uuid())
+  name            String
+  description     String?
+  comment         String?
+  resultThreshold Int?
+  lines           Line[]
+  result          Result[]
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+  deleted_at      DateTime?
 
   @@index([deleted_at])
   @@map(name: "tests")

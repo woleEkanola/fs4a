@@ -35,6 +35,7 @@ export interface IProduct extends IBase {
   name: string;
   description: string;
   image: string;
+  slug: string;
   batch: IBatch[];
   result: IResult[];
 }
@@ -42,6 +43,7 @@ export interface IProduct extends IBase {
 export interface ITest extends IBase {
   name: string;
   description: string;
+  resultThreshold:number;
   lines: ILine[];
 }
 

@@ -47,11 +47,11 @@ const VegetationConvention = () => {
               className='mb-8'
             />
             <Image
-              src="/farm.png"
+              src="/plantbed.jpg"
               alt="Icon"
               width={370}
               height={90}
-              className=''
+              className=' rounded'
             />
         </div>
           </div>

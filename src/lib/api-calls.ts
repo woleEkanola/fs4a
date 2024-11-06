@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IApiError, IApiResponse, IBatch, IFeedback, IFeedbackResponse, ILine, IProduct, IQuestion, IResult, ITest, IValidationError } from "./models/models";
 import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 
+
 async function handleValidationResponse (response: Response) {
   const issues = await response.json() as IValidationError[];
   const data = await response.json() as { error: { code: string; message: string; path: string[] }[] };
@@ -251,3 +252,8 @@ export const getLatestBatch = async (id: string): Promise<IApiResponse<IBatch>> 
 export const getSingleBatch = async (id: string): Promise<IApiResponse<IBatch>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/" + id, { method: "POST" }));
 };
+
+
+export const getTestResltDetails = async(result_id: string):Promise<IApiResponse<IResult>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test-result/"+result_id, {method: "GET"}))
+}

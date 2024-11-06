@@ -8,7 +8,7 @@ const HeroContainer = () => {
     <div className="flex flex-col md:flex-row items-center md:items-stretch h-auto md:h-[500px] px-4  py-8 md:py-0">
       <div className="w-full md:w-1/2 h-full flex justify-center items-center  md:mb-0">
         <Image
-          src="/plant-growing-from-soil 2.png"
+          src="/foodsafety.jpg"
           alt="Plant Growing"
           width={400}
           height={400}

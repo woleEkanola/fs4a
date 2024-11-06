@@ -1,3 +1,4 @@
+import { GET } from "@/app/api/batch/route";
 
 export const QUERY_KEY = {
   GET_ALL_PRODUCTS: "getAllProducts",
@@ -11,5 +12,7 @@ export const QUERY_KEY = {
   GET_SINGLE_RESULT: "getAllSingleResult",
   GET_SINGLE_PRODUCT: "getAllSingleProduct",
   GET_LATEST_BATCH: "getLatestBatch",
-  GET_SINGLE_BATCH: "getSingleBatch"
+  GET_SINGLE_BATCH: "getSingleBatch",
+  GET_TEST_RESULT: "getTestResltDetails"
+
 };

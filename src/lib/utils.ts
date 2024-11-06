@@ -1,18 +1,21 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ILine } from "./models/models";
+import { getSingleProduct } from "./api-calls";
 
-interface Line {
-  value: string;
+interface ITestResult {
+  failing_test: number;
+  passing_test: number;
+  threshold: number;
 }
 
-interface TLine {
-  data_type: string;
-  great: string;
-  good: string;
-  bad: string;
-  value: string;
+interface TestResult {
+  testName: string;
+  failing_test: number;
+  passing_test: number;
+  summary: string; 
+  threshold: number
 }
+
 
 export function cn (...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -73,3 +76,59 @@ export const convertToNumber = (value: string): number | null => {
   }
   return null; // Return null if it's not a valid digit
 };
+
+export const calculateTestResult = async (result_id: string): Promise<TestResult[]> => {
+  const { data: product, error: productError } = await getSingleProduct(result_id);
+
+  if (productError) {
+    console.error("calculate Test Error: " + productError);
+  }
+
+  if (!product || !product.result) {
+    throw new Error("Result or Line not found");
+  }
+
+  const testResults: Record<string, ITestResult> = {};
+
+  for (const item of product.result) {
+    const testName = item.test.name;
+    const threshold = item.test.resultThreshold;
+
+    if (!testResults[testName]) {
+      testResults[testName] = { failing_test: 0, passing_test: 0, threshold: threshold };
+    }
+
+    if (item.line.data_type === "trueOrFalse") {
+      if (item.rating === "true") {
+        testResults[testName].passing_test += 1;
+      }
+      if (item.rating === "false") {
+        testResults[testName].failing_test += 1;
+      }
+    }
+
+    if (item.line.data_type === "multiOptions" || item.line.data_type === "number") {
+      if (item.rating === "good" || item.rating === "great") {
+        testResults[testName].passing_test += 1;
+      }
+      if (item.rating === "bad") {
+        testResults[testName].failing_test += 1;
+      }
+    }
+  }
+
+  const resultArray: TestResult[] = Object.entries(testResults).map(([testName, { failing_test, passing_test, threshold }]) => {
+    const summary = passing_test >= threshold ? 'passed' : 'failed';
+
+    return {
+      testName,
+      failing_test,
+      passing_test,
+      summary,
+      threshold
+    };
+  });
+
+  return resultArray;
+};
+

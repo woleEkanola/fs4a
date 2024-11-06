@@ -13,6 +13,7 @@ export const batchSchema = z.object({
 
 export const testSchema = z.object({
   name: z.string(),
+  resultThreshold: z.coerce.number(),
   description: z.string(),
 });
 

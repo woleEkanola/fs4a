@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { resultSchema } from "@/lib/models/validation-schema";
-import { evaluateResultRating } from "@/lib/utils";
+import { evaluateResultRating, evaluateTestResultRating } from "@/lib/utils";
 
 export async function GET () {
   try {
@@ -37,7 +37,8 @@ export async function POST (req: NextRequest) {
           batch_id: validation.data.batch_id,
           line_id: line.line_id,
           value: line.value,
-          rating: evaluateResultRating(currentLine.data_type, currentLine.great!, currentLine.good!, currentLine.bad!, line.value),
+          rating: evaluateTestResultRating(currentLine.data_type, currentLine.project_threshold!, line.value),
+          intl_rating: evaluateTestResultRating(currentLine.data_type, currentLine.intl_threshold!, line.value),
           comment: line.comment ?? "No comments"
         }
       });

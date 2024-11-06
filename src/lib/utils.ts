@@ -1,6 +1,7 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { getSingleProduct } from "./api-calls";
+import { PROJECT_THRESHOLD } from "./constants";
 
 interface ITestResult {
   failing_test: number;
@@ -61,6 +62,28 @@ export function evaluateResultRating(data_type: string, great: string, good: str
         return "bad";
       }
     }
+  }
+
+  return "unknown";
+}
+
+export function evaluateTestResultRating(data_type: string, project_threshold: number, value: string): string {
+
+  if (data_type === "number") {
+    const lineValueAsNumber = parseFloat(value);
+
+
+    if (lineValueAsNumber > project_threshold) {
+      return PROJECT_THRESHOLD.GREATER;
+    } else if (lineValueAsNumber < project_threshold ) {
+      return PROJECT_THRESHOLD.LESS;
+    } else {
+      return PROJECT_THRESHOLD.EQUAL;
+    } 
+  }
+  
+  if (data_type === "trueOrFalse") {
+    return value
   }
 
   return "unknown";
@@ -130,5 +153,29 @@ export const calculateTestResult = async (result_id: string): Promise<TestResult
   });
 
   return resultArray;
+};
+
+export const calculateTestResult2 = async (result_id: string): Promise<{totalTest: number; passedTest: number}> => {
+  const { data: product, error: productError } = await getSingleProduct(result_id);
+
+  if (productError) {
+    console.error("calculate Test Error: " + productError);
+  }
+
+  if (!product || !product.result) {
+    throw new Error("Result or Line not found");
+  }
+
+  const batchResult = product.batch.find(b => b.latest);
+  
+  if (!batchResult) {
+    throw new Error("Batch result not found");
+  }
+
+  const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
+  const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+
+
+  return {totalTest, passedTest};
 };
 

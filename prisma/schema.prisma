@@ -157,6 +157,9 @@ model Line {
   description   String?
   test_id       String
   options       String?
+  project_threshold Float?
+  intl_threshold   Float?
+  priority_level Int? // range from 1-3(low, mid, high)
   good          String?
   bad           String?
   great         String?
@@ -198,6 +201,7 @@ model Result {
   batch         Batch    @relation(fields: [batch_id], references: [id])
   value         String
   rating        String?
+  intl_rating   String?
   comment       String?
   created_at    DateTime  @default(now())
   updated_at    DateTime  @updatedAt

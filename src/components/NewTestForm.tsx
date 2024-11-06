@@ -83,20 +83,6 @@ const NewTestForm = () => {
                           </FormItem>
                         )}
                       />
-                         <FormField
-                        control={form.control}
-                         name="resultThreshold"
-                         render={({ field }) => (
-                          <FormItem
-                            className="w-full">
-                            <FormLabel> Result Threshold </FormLabel>
-                            <FormControl>
-                              <Input type="number" placeholder="Please enter result threshold" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
                       <FormField
                         control={form.control}
                         name="description"

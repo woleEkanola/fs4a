@@ -5,3 +5,9 @@ export const USER_ROLES = {
   PARENT: "parent",
   STUDENT: "student",
 };
+
+export const PROJECT_THRESHOLD = {
+  GREATER: "greater",
+  LESS: "less",
+  EQUAL: "equal"
+}

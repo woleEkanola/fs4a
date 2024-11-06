@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
 import Link from "next/link";
+import { PROJECT_THRESHOLD } from "@/lib/constants";
 
 export type BatchProps = {
   name: string;
@@ -126,6 +127,15 @@ export const columns: ColumnDef<IResult>[] = [
     }
   },
   {
+    header: "Project Threshold",
+    cell: ({row}) => {
+      const line = row.original.line;
+      return (
+        <p>{line.project_threshold}</p>
+      )
+    }
+  },
+  {
     id: "value",
     header: "Value",
     cell: ({row}) => {
@@ -136,12 +146,63 @@ export const columns: ColumnDef<IResult>[] = [
     }
   },
   {
-    accessorKey: "comment",
-    header: "Comment",
+    accessorKey: "rating",
+    header: "Rating",
+    cell: ({ row }) => {
+      const rating = row.original.rating;
+      if(rating === PROJECT_THRESHOLD.GREATER){
+        return (
+          <p className="text-green-600 font-bold">{">"}</p>
+        )
+      }else if(rating === PROJECT_THRESHOLD.LESS){
+        return (
+          <p className="text-red-600 font-bold">{"<"}</p>
+        )
+      }else if(rating === PROJECT_THRESHOLD.EQUAL){
+        return (
+          <p className="text-blue-600 font-bold">{"="}</p>
+        )
+      }
+    }
+  },
+  {
+    header: "Intl Threshold",
+    cell: ({row}) => {
+      const line = row.original.line;
+      return (
+        <p>{line.intl_threshold}</p>
+      )
+    }
+  },
+  {
+    id: "value",
+    header: "Value",
+    cell: ({row}) => {
+      const myValue = row.original.value
+      return (
+        <p>{Array.isArray(myValue) ? "arra" : myValue}</p>
+      )
+    }
   },
   {
     accessorKey: "rating",
-    header: "Rating",
+    header: "Intl Rating",
+    cell: ({ row }) => {
+      const rating = row.original.intl_rating;
+      if(rating === PROJECT_THRESHOLD.GREATER){
+        return (
+          <p className="text-green-600 font-bold">{">"}</p>
+        )
+      }else if(rating === PROJECT_THRESHOLD.LESS){
+        return (
+          <p className="text-red-600 font-bold">{"<"}</p>
+        )
+      }else if(rating === PROJECT_THRESHOLD.EQUAL){
+        return (
+          <p className="text-blue-600 font-bold">{"="}</p>
+        )
+      }
+    }
   },
   {
     accessorKey: "created_at",

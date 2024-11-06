@@ -2,8 +2,9 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { FaCalendarAlt } from "react-icons/fa";
+import { FaCalendarAlt, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const Footer = () => {
   return (
@@ -17,16 +18,14 @@ const Footer = () => {
           </p>
           <h1 className='text-white mt-7'>Follow Us</h1>
           <div className='flex gap-3 mt-3'>
-            <Image src="/Symbol2.png" 
-              alt="Symbol 2" 
-              width={8} 
-              height={8} 
-            />
-            <Image src="/Symbol3.png"
-              alt="Symbol 3" 
-              width={8} 
-              height={8} 
-            />
+          <Link href="https://www.instagram.com/aglobedc">
+        <FaLinkedinIn color="white" />
+
+          </Link>
+          <Link href="https://www.x.com/aglobedc">
+        <FaTwitter  color="white" />
+          
+          </Link>
           </div>
         </div>
 
@@ -39,32 +38,6 @@ const Footer = () => {
             <p>Media</p>
             <p>Checkout</p>
             <p>Contact</p>
-          </div>
-        </div>
-        <div className='text-white text-sm leading-6 md:w-1/4'>
-          <h1 className='text-white font-bold'>Latest Posts</h1>
-          <div className='mt-3 space-y-4'>
-            <div>
-              <p className='max-w-40'>Press Statement OmniFert</p>
-              <div className='flex items-center'>
-                <FaCalendarAlt className='mt-1' />
-                <p className='ml-2'>September 23, 2023</p>
-              </div>
-            </div>
-            <div>
-              <p className='max-w-44'>Omnifert Press Release Farmers Day 2017</p>
-              <div className='flex items-center'>
-                <FaCalendarAlt className='mt-1' />
-                <p className='ml-2'>September 23, 2023</p>
-              </div>
-            </div>
-            <div>
-              <p className='max-w-28'>Agriculture and Government</p>
-              <div className='flex items-center'>
-                <FaCalendarAlt className='mt-1' />
-                <p className='ml-2'>September 23, 2023</p>
-              </div>
-            </div>
           </div>
         </div>
 

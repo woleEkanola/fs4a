@@ -1,0 +1,109 @@
+"use client"
+import FormatDate from "@/components/FormatDate";
+import ResultBarComponent from "@/components/ResultBarComponent";
+import { getSingleProductByname } from "@/lib/api-calls";
+import { PROJECT_THRESHOLD } from "@/lib/constants";
+import { IProduct, IResult } from "@/lib/models/models";
+import { QUERY_KEY } from "@/lib/rbac";
+import { calculateTestResult } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
+import { useParams } from "next/navigation";
+import { useState } from "react";
+
+export interface ITestResultArray {
+    testName: string;
+    failing_test: number;
+    passing_test: number;
+    summary: string,
+    threshold: number
+}
+
+
+const CatFishAquaponic = ()=> {
+  const params = useParams() as { id: string };
+  const [product, setProduct] = useState<IProduct>()
+  const [testResult, setTestResult] = useState<ITestResultArray[] | null>(null);
+  const [res, setRes] = useState<{
+    totalTest: number;
+    passedTest: number;
+  }>()
+    
+
+    useQuery({
+        queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
+        queryFn: async () => {
+          const { data, error, validationErrors } = await getSingleProductByname({name: params.id.toUpperCase()});
+    
+          if (validationErrors?.length) {
+            console.error(validationErrors[0].message);
+    
+            return;
+          }
+    
+          if (error) {
+            console.error(error);
+    
+            return;
+          }
+    
+          if (data) {
+            setProduct(data);
+            const calResult = await calculateTestResult(data.id);
+            setTestResult(calResult);
+
+            const batchResult = data.batch.find(b => b.latest);
+  
+            if (!batchResult) {
+              throw new Error("Batch result not found");
+            }
+          
+            const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            setRes({totalTest, passedTest});
+            console.error("hjh: ", totalTest, passedTest)
+
+          }
+        
+          return data;
+          }
+      });
+
+    if(product){ 
+      return (
+        <section className="px-4 font-manrope">
+            <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
+      <div style={{backgroundColor: "#007B51", height: "55px"}} />
+   
+      <div className="flex items-center gap-4">
+        <div className="border p-4 shadow-md rounded-xl">
+            <Image src={product.image} alt="prod-img" width={120} height={150} style={{width: "120px", height: "150px"}} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <div>
+            <p className="font-bold">Product Name:</p>
+            <p>{product?.name}</p>
+          </div>
+          <div>
+            <p className="font-bold">Product Description:</p>
+            <p>{product?.description}</p>
+          </div>
+        </div>
+      </div>
+      <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
+      <div>
+        <ResultBarComponent passedTest={(res?.passedTest ?? 0)} totalTest={(res?.totalTest ?? 0)} />
+      </div>
+      <div className="my-3 italic">
+      Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
+      </div>
+
+
+        </section>
+    )
+    }else {
+        return <div className="min-h-screen w-full pt-10 text-center">Loading...</div>
+    }
+}
+
+export default CatFishAquaponic

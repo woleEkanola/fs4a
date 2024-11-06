@@ -58,6 +58,9 @@ export interface ILine extends IBase {
   description: string;
   data_type: string;
   test_id: string;
+  project_threshold: number;
+  intl_threshold: number;
+  priority_level: number;
   options: string;
   good: string;
   bad: string;
@@ -79,6 +82,7 @@ export interface IResult extends IBase {
   line: ILine;
   product_id: string;
   rating: string;
+  intl_rating: string;
   value: string | [];
   comment?: string;
 }

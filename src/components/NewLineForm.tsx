@@ -190,41 +190,13 @@ const NewLineForm = (props: LineFormProps) => {
                      <div className="flex gap-2 items-center">
                       <FormField
                        control={form.control}
-                       name="great"
+                       name="intl_threshold"
                        render={({ field }) => (
                          <FormItem
                            className="w-full">
-                           <FormLabel> Great </FormLabel>
+                           <FormLabel> Threshold </FormLabel>
                            <FormControl>
-                             <Input  placeholder="Max bad" {...field} />
-                           </FormControl>
-                           <FormMessage />
-                         </FormItem>
-                       )}
-                     />
-                     <FormField
-                       control={form.control}
-                       name="good"
-                       render={({ field }) => (
-                         <FormItem
-                           className="w-full">
-                           <FormLabel> Good </FormLabel>
-                           <FormControl>
-                             <Input placeholder="Max good" {...field} />
-                           </FormControl>
-                           <FormMessage />
-                         </FormItem>
-                       )}
-                     />
-                     <FormField
-                       control={form.control}
-                       name="bad"
-                       render={({ field }) => (
-                         <FormItem
-                           className="w-full">
-                           <FormLabel> Bad </FormLabel>
-                           <FormControl>
-                             <Input  placeholder="Max great" {...field} />
+                             <Input  placeholder="Enter intl threshold" {...field} />
                            </FormControl>
                            <FormMessage />
                          </FormItem>
@@ -265,6 +237,29 @@ const NewLineForm = (props: LineFormProps) => {
                      }
                       <FormField
                         control={form.control}
+                        name="priority_level"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel> Select Priority Level </FormLabel>
+                            <Select onValueChange={(value)=>{field.onChange(value);}}>
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Choose a Data Type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem key="low" value="1">Low</SelectItem>
+                                <SelectItem key="mid" value="2">Mid</SelectItem>
+                                <SelectItem key="high" value="3">High</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
                         name="description"
                         render={({ field }) => (
                           <FormItem
@@ -281,7 +276,7 @@ const NewLineForm = (props: LineFormProps) => {
                         <Button type="submit"
                           disabled={form.formState.isSubmitting}
                           className="text-sm text-white bg-blue-500 py-2 px-4 create-button border border-1 border-blue rounded-sm hover:bg-blue-600 w-full">
-                          Create Line
+                          {form.formState.isSubmitting ? "Loading..." : "Create Line"}
                         </Button>
                       </div>
                     </div>

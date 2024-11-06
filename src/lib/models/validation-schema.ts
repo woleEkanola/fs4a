@@ -13,7 +13,6 @@ export const batchSchema = z.object({
 
 export const testSchema = z.object({
   name: z.string(),
-  resultThreshold: z.coerce.number(),
   description: z.string(),
 });
 
@@ -56,6 +55,8 @@ export const lineSchema = z.object({
   test_id: z.string(),
   description: z.string(),
   options: z.string().optional(),
+  priority_level: z.coerce.number().optional(),
+  intl_threshold: z.coerce.number().optional(),
   value: z.number().optional(),
   good: z.string().optional(),
   bad: z.string().optional(),

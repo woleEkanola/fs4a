@@ -1,8 +1,9 @@
 "use client"
 import FormatDate from "@/components/FormatDate";
-import ProgressiveBar from "@/components/ProgressBar";
+import ResultBars from "@/components/ResultBars";
 import { getSingleProductByname } from "@/lib/api-calls";
-import { IProduct, IResult } from "@/lib/models/models";
+import { PROJECT_THRESHOLD } from "@/lib/constants";
+import { IProduct } from "@/lib/models/models";
 import { QUERY_KEY } from "@/lib/rbac";
 import { calculateTestResult } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -21,12 +22,16 @@ export interface ITestResultArray {
 const CatFishAquaponic = ()=> {
     const [product, setProduct] = useState<IProduct>()
     const [testResult, setTestResult] = useState<ITestResultArray[] | null>(null);
+    const [res, setRes] = useState<{
+      totalTest: number;
+      passedTest: number;
+  }>()
     
 
     useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
         queryFn: async () => {
-          const { data, error, validationErrors } = await getSingleProductByname({name: "Test"});
+          const { data, error, validationErrors } = await getSingleProductByname({name: "Catfish-Conventional"});
     
           if (validationErrors?.length) {
             console.error(validationErrors[0].message);
@@ -45,6 +50,17 @@ const CatFishAquaponic = ()=> {
             const calResult = await calculateTestResult(data.id);
             setTestResult(calResult);
 
+            const batchResult = data.batch.find(b => b.latest);
+  
+            if (!batchResult) {
+              throw new Error("Batch result not found");
+            }
+          
+            const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            setRes({totalTest, passedTest});
+            console.error("hjh: ", totalTest, passedTest)
+
           }
         
           return data;
@@ -56,7 +72,7 @@ const CatFishAquaponic = ()=> {
         <section className="px-4 font-manrope">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
-      <h2 style={{fontWeight: "bold", marginBlock: "10px", marginInline: "10px"}} className="my-8">Welcome</h2>
+   
       <div className="flex items-center gap-4">
         <div className="border p-4 shadow-md rounded-xl">
             <Image src={product.image} alt="prod-img" width={120} height={150} style={{width: "120px", height: "150px"}} />
@@ -72,31 +88,15 @@ const CatFishAquaponic = ()=> {
           </div>
         </div>
       </div>
-      <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest === true)?.created_at!} /> </h2>
-
+      <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
       <div>
-        <div>
-          <p className="font-semibold text-xl ml-4 mt-4">Results:</p>
-          <div className="" style={{paddingInline: "10px", paddingBlock: "5px", overflowY: "scroll", height: "250px", boxShadow: "1px 1px 2px 2px #ccc", marginBlock: "10px",  overflowX: "hidden" }}>
-          <div>
-            {testResult ? (
-              <>
-                {testResult.map((item, index) => (
-                  <div key={index} className="grid grid-cols-8 gap-4 p-2">
-                    <p className="col-span-2 lg:col-span-1">{item.testName}:</p>
-                       <div className="w-full rounded-full mb-4 col-span-6 lg:col-span-7">
-                         <ProgressiveBar item={item} />
-                       </div>
-                  </div>
-                ))}
-              </>
-            ) : (
-              <p>No test results available</p>
-            )}
-          </div>
-            </div>
-          </div>
-          </div>
+        <ResultBars passedTests={2} />
+      </div>
+      <div className="my-3 italic">
+      Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
+      </div>
+
+
         </section>
     )
     }else {

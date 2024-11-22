@@ -31,7 +31,7 @@ const CatFishAquaponic = ()=> {
     useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
         queryFn: async () => {
-          const { data, error, validationErrors } = await getSingleProductByname({name: "Catfish-Conventional"});
+          const { data, error, validationErrors } = await getSingleProductByname({name: "PAHs"});
     
           if (validationErrors?.length) {
             console.error(validationErrors[0].message);

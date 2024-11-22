@@ -3,7 +3,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { FaFacebook, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
+import { FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import Link from "next/link";
 
 const NavSection = () => {
@@ -32,11 +32,15 @@ const NavSection = () => {
         </div>
         <div className="flex gap-3 mr-5">
           <Link href="https://www.instagram.com/aglobedc">
-        <FaLinkedinIn color="white" />
+        <FaInstagram color="white" size={20}  />
+
+          </Link>
+          <Link href="https://www.linkedin.com/company/aglobe-development-center/posts/?feedView=all">
+        <FaLinkedinIn color="white" size={20}  />
 
           </Link>
           <Link href="https://www.x.com/aglobedc">
-        <FaTwitter  color="white" />
+        <FaTwitter  color="white" size={20} />
           
           </Link>
          

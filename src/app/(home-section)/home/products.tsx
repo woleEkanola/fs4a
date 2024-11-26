@@ -15,7 +15,7 @@ const Products = () => {
   <p className='text-green-500 text-sm mb-1 font-bold'>Popular Choices</p>
   <h1 className='text-green-800 font-bold mb-4 text-2xl'>OUR PRODUCTS</h1>
   
-  <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
+  <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'>
     {ProductItems.slice(0, visibleProducts).map((product, index) => (
       <div 
         key={index} 
@@ -24,7 +24,7 @@ const Products = () => {
         <img 
           src={product.image} 
           alt={product.name} 
-          className='h-40 w-full object-cover rounded-lg mb-4' 
+          className='h-40 lg:h-80 w-full object-cover rounded-lg mb-4' 
         />
         <h2 className='text-lg font-semibold mb-2'>{product.name}</h2>
         <p className='text-green-500 font-bold mb-2'>{product.price}</p>
@@ -42,9 +42,9 @@ const Products = () => {
       </div>
     ))}
   </div>
-        <Button className='bg-[#069249] mt-7' onClick={handleMoreProduct}>
+        {/* <Button className='bg-[#069249] mt-7' onClick={handleMoreProduct}>
           View More Products
-        </Button>
+        </Button> */}
 
     </div>
   )

@@ -7,7 +7,7 @@ const Hero = () => {
     <div
       className="w-full px-12 sm:px2 h-[500px] relative flex flex-col items-start justify-center bg-cover bg-center"
       style={{
-        backgroundImage: `url(https://res-console.cloudinary.com/dws9ykgky/thumbnails/v1/image/upload/v1730895082/YmV6N3V1aGk0anU2Mnk0aGZpd28=/drilldown)`,
+        backgroundImage: `url(/herofs4a.jpg)`,
       }}
     >
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>

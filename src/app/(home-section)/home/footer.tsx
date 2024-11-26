@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { FaCalendarAlt, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+import { FaCalendarAlt, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -17,16 +17,21 @@ const Footer = () => {
             FS4Africa is a wholly owned indigenous Nigeria company focusing on improving the food safety production of Africa.
           </p>
           <h1 className='text-white mt-7'>Follow Us</h1>
-          <div className='flex gap-3 mt-3'>
+          <div className="flex gap-3 mr-5">
           <Link href="https://www.instagram.com/aglobedc">
-        <FaLinkedinIn color="white" />
+        <FaInstagram color="white" size={20}  />
+
+          </Link>
+          <Link href="https://www.linkedin.com/company/aglobe-development-center/posts/?feedView=all">
+        <FaLinkedinIn color="white" size={20}  />
 
           </Link>
           <Link href="https://www.x.com/aglobedc">
-        <FaTwitter  color="white" />
+            <FaTwitter  color="white" size={20} />
           
           </Link>
-          </div>
+         
+        </div>
         </div>
 
         <div className='text-white text-sm md:w-1/4'>

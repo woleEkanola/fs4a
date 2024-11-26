@@ -40,7 +40,7 @@ const NavSection = () => {
 
           </Link>
           <Link href="https://www.x.com/aglobedc">
-        <FaTwitter  color="white" size={20} />
+            <FaTwitter  color="white" size={20} />
           
           </Link>
          

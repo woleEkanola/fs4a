@@ -15,7 +15,7 @@ export async function POST (
   }
 
   const product = await prisma.product.findFirst({
-    where: { name: validation.data.name },
+    where: { slug: validation.data.name },
     include: {result: {include: {test: true, product: true, line: true}}, batch: {include: {result: {where: {deleted_at: null}, include: {line: true}} }}}
   });
 

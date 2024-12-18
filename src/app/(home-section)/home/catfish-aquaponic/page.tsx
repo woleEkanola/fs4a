@@ -5,9 +5,9 @@ import { getSingleProductByname } from "@/lib/api-calls";
 import { PROJECT_THRESHOLD } from "@/lib/constants";
 import { IProduct } from "@/lib/models/models";
 import { QUERY_KEY } from "@/lib/rbac";
-import { calculateTestResult } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 export interface ITestResultArray {
@@ -21,17 +21,23 @@ export interface ITestResultArray {
 
 const CatFishAquaponic = ()=> {
     const [product, setProduct] = useState<IProduct>()
-    const [testResult, setTestResult] = useState<ITestResultArray[] | null>(null);
     const [res, setRes] = useState<{
       totalTest: number;
       passedTest: number;
   }>()
+  const pathName = usePathname();
+  const slug = pathName.split('/').filter(Boolean).pop();
+
+  if(!slug){
+    return <div>No slug provided</div>
+  }
+
     
 
     const {isLoading} = useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
         queryFn: async () => {
-          const { data, error, validationErrors } = await getSingleProductByname({name: "Catfish-Aquaponic"});
+          const { data, error, validationErrors } = await getSingleProductByname({name: slug});
     
           if (validationErrors?.length) {
             console.error(validationErrors[0].message);
@@ -47,8 +53,6 @@ const CatFishAquaponic = ()=> {
     
           if (data) {
             setProduct(data);
-            const calResult = await calculateTestResult(data.id);
-            setTestResult(calResult);
 
             const batchResult = data.batch.find(b => b.latest);
   
@@ -98,12 +102,14 @@ const CatFishAquaponic = ()=> {
         </div>
       </div>
       <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
-      <div>
-        <ResultBars passedTests={2} />
-      </div>
-      <div className="my-3 italic">
-      Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
-      </div>
+      {res?.totalTest as number > 0 ? <div>
+        <div>
+          <ResultBars passedTests={2} />
+        </div>
+        <div className="my-3 italic">
+        Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
+        </div>
+      </div> : <div>No results</div>}
 
 
         </section>

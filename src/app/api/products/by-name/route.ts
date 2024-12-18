@@ -19,5 +19,10 @@ export async function POST (
     include: {result: {include: {test: true, product: true, line: true}}, batch: {include: {result: {where: {deleted_at: null}, include: {line: true}} }}}
   });
 
-  return NextResponse.json(product);
+  if(product){
+    return NextResponse.json(product)
+  }else{
+    return NextResponse.json(null);
+  }
+
 }

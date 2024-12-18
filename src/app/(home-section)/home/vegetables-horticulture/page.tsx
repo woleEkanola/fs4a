@@ -38,6 +38,15 @@ const VegetablesHorticulture = ()=> {
         },
       });
 
+      if(isLoading){
+
+        return(
+          <div className="flex items-center justify-center min-h-screen dark:bg-gray-900">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-800 dark:border-emerald-400" />
+          </div>
+        ) 
+      }
+
     if(product){ return (
         <section className="px-4 font-lato">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>

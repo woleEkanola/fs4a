@@ -15,34 +15,34 @@ const HeroVegetation = () => {
               width={25}
               height={25}
             />
-             <div className="border-l-2 border-green-500 h-5 mx-6"></div>
+            <div className="border-l-2 border-green-500 h-5 mx-6"></div>
             <h1 className="text-2xl font-bold text-green-700">
               Aquaponics Vegetable Value Chain
             </h1>
           </div>
           <p className="text-sm leading-6 text-gray-700 mt-4">
             Plants grown in aquaponics systems, or in the hydroponic
-             component of these systems, primarily obtain their essential 
-             nutrients from fish wastewater, which acts as a natural fertilizer.
-              Although this approach reduces the need for chemical fertilizers,
-               supplemental micronutrients, such as iron, are often required to
-                ensure optimal plant health and growth.
+            component of these systems, primarily obtain their essential
+            nutrients from fish wastewater, which acts as a natural fertilizer.
+            Although this approach reduces the need for chemical fertilizers,
+            supplemental micronutrients, such as iron, are often required to
+            ensure optimal plant health and growth.
           </p>
           <p className="text-sm leading-6 text-gray-700 mt-4">
             These micronutrients support specific physiological functions
-             that may not be adequately provided by the fish wastewater alone.
-              All other micro- and macronutrients necessary for plant growth are 
-              generally supplied through the fish effluent, including those 
-              produced via the nitrification process.
+            that may not be adequately provided by the fish wastewater alone.
+            All other micro- and macronutrients necessary for plant growth are
+            generally supplied through the fish effluent, including those
+            produced via the nitrification process.
           </p>
           <div className="flex flex-col items-center md:flex-row gap-6 mt-6">
-            <Image
+            {/* <Image
               src="/vegetation.png"
               alt="Aquaculture System"
               width={200}
               height={30}
               className="rounded-lg"
-            />
+            /> */}
             <Image
               src="/truq.png"
               alt="Aquaculture System"
@@ -52,10 +52,10 @@ const HeroVegetation = () => {
             />
           </div>
           <div className="flex justify-center">
-        <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
-    Learn More
-  </Button>
-</div>
+            <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
+              Learn More
+            </Button>
+          </div>
         </div>
         <div className="md:w-1/3 flex justify-center mt-6 md:mt-16">
           <Image

@@ -19,16 +19,16 @@ const HeroContainer = () => {
       <div className="w-full md:w-1/2 p-3 flex flex-col justify-center">
         <p className="text-green-500 text-sm font-semibold mb-2">About FS4Africa</p>
         <h1 className="text-green-900 text-xl md:text-2xl font-bold leading-tight mb-4 max-w-[76%]">
-        Promote food safety culture, market
-         access & traceability in the (in) 
-         formal sector in Africa  
+          Promote food safety culture, market
+          access & traceability in the (in)
+          formal sector in Africa
         </h1>
         <p className="text-sm  md:text-base leading-relaxed mb-6" >
-          By focusing on innovation, research, and international collaboration, the 
-          initiative aims to reduce health and economic burdens on society while 
-          unlocking trade opportunities for micro-, small- and medium-sized 
-          entrepreneurs along the entire food supply chain, including local 
-          processors, street vendors and policy. These objectives will be achieved 
+          By focusing on innovation, research, and international collaboration, the
+          initiative aims to reduce health and economic burdens on society while
+          unlocking trade opportunities for micro-, small- and medium-sized
+          entrepreneurs along the entire food supply chain, including local
+          processors, street vendors and policymakers. These objectives will be achieved
           through establishment of Use Cases (UC):
         </p>
         <Button className="rounded-lg text-white bg-green-500 md:w-32">Learn More</Button>

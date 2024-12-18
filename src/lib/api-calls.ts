@@ -155,7 +155,7 @@ export const getSingleProduct = async (id: string): Promise<IApiResponse<IProduc
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/" + id, { method: "POST" }));
 };
 
-export const getSingleProductByname = async (input: z.infer<typeof getProductByNameSchema>): Promise<IApiResponse<IProduct>> => {
+export const getSingleProductByname = async (input: z.infer<typeof getProductByNameSchema>): Promise<IApiResponse<IProduct | null>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/products/by-name" , { method: "POST",
   body: JSON.stringify(input),
    }));

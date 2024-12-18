@@ -28,7 +28,7 @@ const CatFishAquaponic = ()=> {
   }>()
     
 
-    useQuery({
+    const {isLoading} = useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
         queryFn: async () => {
           const { data, error, validationErrors } = await getSingleProductByname({name: "Catfish-Aquaponic"});
@@ -59,13 +59,22 @@ const CatFishAquaponic = ()=> {
             const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
             const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
             setRes({totalTest, passedTest});
-            console.error("hjh: ", totalTest, passedTest)
 
           }
         
           return data;
           }
       });
+
+      if(isLoading){
+
+        return(
+          <div className="flex items-center justify-center min-h-screen dark:bg-gray-900">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-800 dark:border-emerald-400" />
+          </div>
+        ) 
+      }
+      
 
     if(product){ 
       return (
@@ -100,7 +109,7 @@ const CatFishAquaponic = ()=> {
         </section>
     )
     }else {
-        return <div className="min-h-screen w-full pt-10 text-center">Loading...</div>
+        return <div className="min-h-screen w-full pt-10 text-center">No product found</div>
     }
 }
 

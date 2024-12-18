@@ -11,9 +11,9 @@ const Hero = () => {
       }}
     >
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>
-       {/* <div className="absolute top-0 left-0 w-full h-full bg-green-500 opacity-5 z-0"></div> */}
+      {/* <div className="absolute top-0 left-0 w-full h-full bg-green-500 opacity-5 z-0"></div> */}
       <h2 className="z-10 text-4xl lg:text-5xl font-extrabold text-white py-2 rounded-md mb-4 lg:max-w-[40%] ">
-        Empowering Food Safety Across 
+        Empowering Food Safety across
         Africa's Markets
       </h2>
       <p className="z-10 text-white mb-6 text-xl lg:text-2xl">

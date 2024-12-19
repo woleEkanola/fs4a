@@ -27,7 +27,7 @@ const Products = () => {
               className='h-40 lg:h-80 w-full object-cover p-6 rounded-lg mb-4'
             />
             <h2 className='text-lg font-semibold mb-2'>{product.name}</h2>
-            <p className='text-green-500 font-bold mb-2'>{product.price}</p>
+            {/* <p className='text-green-500 font-bold mb-2'>{product.price}</p> */}
 
             <div className='flex justify-center'>
               {product.rate && Array.from({ length: 5 }).map((_, i) => (

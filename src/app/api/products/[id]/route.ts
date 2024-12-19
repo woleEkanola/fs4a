@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { updateProductSchema } from "@/lib/models/validation-schema";
+import { singleIdSchema, updateProductSchema } from "@/lib/models/validation-schema";
 
 export async function PATCH (
   req: NextRequest,
@@ -39,14 +39,24 @@ export async function DELETE (
 }
 
 export async function POST (req: NextRequest, { params }: { params: { id: string } }) {
+
   try {
+      const validation = singleIdSchema.safeParse(await req.json());
+
+      if (!validation.success) {
+        return NextResponse.json(
+          { error: validation.error.issues },
+          { status: 400 }
+        );
+      }
+    
     const { id } = params;
 
     if (!id) {
       return NextResponse.json({ error: "Product Id not found" }, { status: 400 });
     }
 
-    const product = await prisma.product.findFirst({ where: { id: id }, include: { batch: { orderBy: { latest: 'desc' } }, result: {include: {line: true, test: true}} } });
+    const product = await prisma.product.findFirst({ where: { id: validation.data.id }, include: { batch: { orderBy: { latest: 'desc' } }, result: {include: {line: true, test: true}} } });
 
     return NextResponse.json(product);
   } catch (error) {

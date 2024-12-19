@@ -84,6 +84,10 @@ export const getProductByNameSchema = z.object({
   name: z.string(),
 });
 
+export const singleIdSchema = z.object({
+  id: z.string(),
+});
+
 export const updateBatchSchema = z.object({
   name: z.string().min(2, { message: "Title must be at least 2 characters long" })
     .max(100, { message: "Title must be at most 100 characters long" })

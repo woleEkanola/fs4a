@@ -21,7 +21,7 @@ const ProductDetails = () => {
     queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
     queryFn: async () => {
       if (!params.id) return;
-      const { data, error, validationErrors } = await getSingleProduct(params.id);
+      const { data, error, validationErrors } = await getSingleProduct({id: params.id});
 
       if (validationErrors?.length) {
         console.error(validationErrors[0].message);

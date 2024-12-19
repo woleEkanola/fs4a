@@ -2,6 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const HeroVegetation = () => {
   return (
@@ -52,9 +53,12 @@ const HeroVegetation = () => {
             />
           </div>
           <div className="flex justify-center">
-            <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
-              Learn More
-            </Button>
+            <Link href={"https://aglobedc.org/incitis-food/"}>
+              <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
+                Learn More
+              </Button>
+            </Link>
+            
           </div>
         </div>
         <div className="md:w-1/3 flex justify-center mt-6 md:mt-16">

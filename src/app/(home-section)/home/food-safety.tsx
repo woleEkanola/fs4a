@@ -1,6 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 const HeroContainer = () => {
@@ -31,7 +32,9 @@ const HeroContainer = () => {
           processors, street vendors and policymakers. These objectives will be achieved
           through establishment of Use Cases (UC):
         </p>
-        <Button className="rounded-lg text-white bg-green-500 md:w-32">Learn More</Button>
+        <Link href={"https://foodsafety4africa.eu/"}>
+          <Button className="rounded-lg text-white bg-green-500 md:w-32">Learn More</Button>
+        </Link>
       </div>
     </div>
   );

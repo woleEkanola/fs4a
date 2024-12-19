@@ -8,7 +8,7 @@ const Harvest = () => {
     <div
       className="w-full h-[350px] relative flex flex-col justify-center items-center bg-cover bg-center px-4 md:px-8"
       style={{
-        backgroundImage: 'url(/man.png)',
+        backgroundImage: 'url(/herofs4a.jpg)',
         backgroundRepeat: 'no-repeat',
       }}
     >

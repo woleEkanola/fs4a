@@ -56,6 +56,7 @@ const NewBatchForm = (props: NewBatchFormProps) => {
             const form = useForm<TFormData>({ resolver: zodResolver(batchSchema) });
 
             const onSubmit = async (input: TFormData) => {
+              console.error("hbshdbhsb: ", input);
               const { data, error, validationErrors } = await createBatch(input);
 
               if (data) {

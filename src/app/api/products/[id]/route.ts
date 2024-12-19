@@ -56,7 +56,7 @@ export async function POST (req: NextRequest, { params }: { params: { id: string
       return NextResponse.json({ error: "Product Id not found" }, { status: 400 });
     }
 
-    const product = await prisma.product.findFirst({ where: { id: validation.data.id }, include: { batch: { orderBy: { latest: 'desc' } }, result: {include: {line: true, test: true}} } });
+    const product = await prisma.product.findUnique({ where: { id: id }, include: { batch: { orderBy: { latest: 'desc' } }, result: {include: {line: true, test: true}} } });
 
     return NextResponse.json(product);
   } catch (error) {

@@ -1,24 +1,24 @@
 [
     {
-        "name": "Catfish-Aquaponic",
+        "name": "Catfish Aquaponic",
         "Description": "",
         "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1719902072/hnp5lxklvxjuesrlpvwc.jpg",
         "slug": "catfish-aquaponic"
     },
     {
-        "name": "Catfish-Conventional-Aquaculture",
+        "name": "Catfish Conventional Aquaculture",
         "Description": "",
         "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965201/pyk9ekatlderuhyrttsb.png",
         "slug": "catfish-conventional-aquaculture"
     },
     {
-        "name": "Vegetables-Aquaponic",
+        "name": "Vegetables Aquaponic",
         "Description": "",
         "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965812/szg4wgehw4nayh3cdgsa.png",
         "slug": "vegetables-aquaponic"
     },
     {
-        "name": "Vegetables-Horticulture",
+        "name": "Vegetables Horticulture",
         "Description": "",
         "image": "https://res.cloudinary.com/dws9ykgky/image/upload/v1725965201/eehfgy8k6dh3dnvyhv84.png",
         "slug": "vegetables-horticulture"

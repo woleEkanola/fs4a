@@ -35,7 +35,7 @@ const CatFishAquaponic = ()=> {
     
 
     const {isLoading} = useQuery({
-        queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT],
+        queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT_BY_NAME],
         queryFn: async () => {
           const { data, error, validationErrors } = await getSingleProductByname({name: slug});
     
@@ -114,8 +114,6 @@ const CatFishAquaponic = ()=> {
 
         </section>
     )
-    }else {
-        return <div className="min-h-screen w-full pt-10 text-center">No product found</div>
     }
 }
 

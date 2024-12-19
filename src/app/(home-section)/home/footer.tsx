@@ -14,7 +14,7 @@ const Footer = () => {
         <div className='md:w-1/4'>
           <h2 className='text-2xl text-white font-bold font-manrope'>FS4ALL</h2>
           <p className='text-white max-w-56 mt-5 text-sm'>
-            FS4Africa is a wholly owned indigenous Nigeria company focusing on improving the food safety production of Africa.
+          FS4Africa is a European Union Funded project grant agreement No 101136916
           </p>
           <h1 className='text-white mt-7'>Follow Us</h1>
           <div className="flex gap-3 mr-5">

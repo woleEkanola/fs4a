@@ -5,9 +5,10 @@ import heroImg from "@/assets/imgs/herofs4a.jpg"
 const Hero = () => {
   return (
     <div
-      className="w-full px-12 sm:px2 h-[500px] relative flex flex-col items-start justify-center bg-cover bg-center"
+      className="w-full px-12 bg-top h-[500px] relative flex flex-col items-start justify-center bg-cover "
       style={{
-        backgroundImage: `url(/herofs4a.jpg)`,
+        backgroundImage: `url(/fs4a-hero.jpg)`,
+        backgroundPositionY: "start"
       }}
     >
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>

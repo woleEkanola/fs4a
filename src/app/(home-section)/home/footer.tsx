@@ -27,7 +27,7 @@ const Footer = () => {
 
           </Link>
           <Link href="https://www.x.com/aglobedc">
-            <FaTwitter  color="white" size={20} />
+            <Image src={"/Twitter-X-White-Logo-PNG.png"} className='' alt='x-logo' width={18} height={18} />
           
           </Link>
          

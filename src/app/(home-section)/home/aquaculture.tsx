@@ -1,4 +1,6 @@
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 const HeroConvention = () => {
@@ -36,6 +38,9 @@ const HeroConvention = () => {
             levels of polycyclic aromatic hydrocarbons (PAHs) in the final product, making it essential to monitor 
             and control PAHs levels.
           </p>
+          <Link href={"https://aglobedc.org/fs4africa/"}>
+          <Button className="rounded-lg my-4 text-white bg-green-500 md:w-32">Learn More</Button>
+        </Link>
         </div>
       </div>
     </div>

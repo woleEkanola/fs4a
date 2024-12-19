@@ -101,7 +101,7 @@ export const convertToNumber = (value: string): number | null => {
 };
 
 export const calculateTestResult = async (result_id: string): Promise<TestResult[]> => {
-  const { data: product, error: productError } = await getSingleProduct(result_id);
+  const { data: product, error: productError } = await getSingleProduct({id: result_id});
 
   if (productError) {
     console.error("calculate Test Error: " + productError);
@@ -156,7 +156,7 @@ export const calculateTestResult = async (result_id: string): Promise<TestResult
 };
 
 export const calculateTestResult2 = async (result_id: string): Promise<{totalTest: number; passedTest: number}> => {
-  const { data: product, error: productError } = await getSingleProduct(result_id);
+  const { data: product, error: productError } = await getSingleProduct({id: result_id});
 
   if (productError) {
     console.error("calculate Test Error: " + productError);

@@ -11,13 +11,21 @@ const NavSection = () => {
     <div className="bg-[#069249] w-full py-2 px-4  ">
       <div className="flex flex-wrap items-center justify-between">
         
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-start gap-4">
          
-          <div className="flex items-center gap-2">
+          <div className="flex items-start flex-col">
+            <div className="flex items-center gap-1">
+              <Image src="/Vector.png" alt="Address Icon" width={12} height={12} />
+              <p className="text-white text-xs sm:text-sm">
+              1 Asirat Adekunle Street, Obaketu, off Bammeke Road, Shasha, Lagos
+              </p>
+            </div>
+            <div className="flex items-center gap-1">
             <Image src="/Vector.png" alt="Address Icon" width={12} height={12} />
-            <p className="text-white text-xs sm:text-sm">
-            1 Asirat Adekunle Street, Obaketu, off Bammeke Road, Shasha, Lagos
-            </p>
+              <p className="text-white text-xs sm:text-sm">
+              29, Anjorin Street, Oremeji Bus Stop, Shasha, Alimosho LGA, Lagos
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <Image src="/Symbol.png" alt="Email Icon" width={12} height={12} />

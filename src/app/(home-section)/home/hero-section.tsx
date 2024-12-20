@@ -8,7 +8,7 @@ const Hero = () => {
     <div
       className="w-full px-12 bg-top h-[500px] relative flex flex-col items-start justify-center bg-cover "
       style={{
-        backgroundImage: `url(/herofs4a.jpg)`,
+        backgroundImage: `url(/new-hero.jpg)`,
         backgroundPositionY: "center"
       }}
     >

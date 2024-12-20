@@ -1,14 +1,15 @@
 import { Button } from '@/components/ui/button';
 import React from 'react';
 import heroImg from "@/assets/imgs/herofs4a.jpg"
+import Link from 'next/link';
 
 const Hero = () => {
   return (
     <div
       className="w-full px-12 bg-top h-[500px] relative flex flex-col items-start justify-center bg-cover "
       style={{
-        backgroundImage: `url(/fs4a-hero.jpg)`,
-        backgroundPositionY: "start"
+        backgroundImage: `url(/herofs4a.jpg)`,
+        backgroundPositionY: "center"
       }}
     >
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>
@@ -21,9 +22,9 @@ const Hero = () => {
         Promoting Food Safety Culture
         from Farm to Market
       </p>
-      <Button className="z-10 rounded-lg text-green-500 bg-white ">
-        Explore More
-      </Button>
+      <Link className='z-10' href={"https://foodsafety4africa.eu/"}>
+          <Button className="z-10 rounded-lg text-white bg-green-500 hover:bg-green-600 md:w-32">Learn More</Button>
+        </Link>
     </div>
   );
 };

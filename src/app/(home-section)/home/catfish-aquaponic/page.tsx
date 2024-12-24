@@ -60,8 +60,10 @@ const CatFishAquaponic = ()=> {
               throw new Error("Batch result not found");
             }
           
-            const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
-            const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            // const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const totalTest = batchResult.result.length
+            // const passedTest = batchResult.result.filter(r => r.intl_rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const passedTest = batchResult.result.filter(r => r.intl_rating === PROJECT_THRESHOLD.LESS).length
             setRes({totalTest, passedTest});
 
           }
@@ -104,7 +106,7 @@ const CatFishAquaponic = ()=> {
       <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
       {res?.totalTest as number > 0 ? <div>
         <div>
-          <ResultBars passedTests={2} />
+          <ResultBars passedTests={res?.passedTest as number} />
         </div>
         <div className="my-3 italic">
         Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}

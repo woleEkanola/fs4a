@@ -126,45 +126,45 @@ export const columns: ColumnDef<IResult>[] = [
       )
     }
   },
-  {
-    header: "Project Threshold",
-    cell: ({row}) => {
-      const line = row.original.line;
-      return (
-        <p>{line.project_threshold}</p>
-      )
-    }
-  },
-  {
-    id: "value",
-    header: "Value",
-    cell: ({row}) => {
-      const myValue = row.original.value
-      return (
-        <p>{Array.isArray(myValue) ? "arra" : myValue}</p>
-      )
-    }
-  },
-  {
-    accessorKey: "rating",
-    header: "Rating",
-    cell: ({ row }) => {
-      const rating = row.original.rating;
-      if(rating === PROJECT_THRESHOLD.GREATER){
-        return (
-          <p className="text-green-600 font-bold">{">"}</p>
-        )
-      }else if(rating === PROJECT_THRESHOLD.LESS){
-        return (
-          <p className="text-red-600 font-bold">{"<"}</p>
-        )
-      }else if(rating === PROJECT_THRESHOLD.EQUAL){
-        return (
-          <p className="text-blue-600 font-bold">{"="}</p>
-        )
-      }
-    }
-  },
+  // {
+  //   header: "Project Threshold",
+  //   cell: ({row}) => {
+  //     const line = row.original.line;
+  //     return (
+  //       <p>{line.project_threshold}</p>
+  //     )
+  //   }
+  // },
+  // {
+  //   id: "value",
+  //   header: "Value",
+  //   cell: ({row}) => {
+  //     const myValue = row.original.value
+  //     return (
+  //       <p>{Array.isArray(myValue) ? "arra" : myValue}</p>
+  //     )
+  //   }
+  // },
+  // {
+  //   accessorKey: "rating",
+  //   header: "Rating",
+  //   cell: ({ row }) => {
+  //     const rating = row.original.rating;
+  //     if(rating === PROJECT_THRESHOLD.GREATER){
+  //       return (
+  //         <p className="text-green-600 font-bold">{">"}</p>
+  //       )
+  //     }else if(rating === PROJECT_THRESHOLD.LESS){
+  //       return (
+  //         <p className="text-red-600 font-bold">{"<"}</p>
+  //       )
+  //     }else if(rating === PROJECT_THRESHOLD.EQUAL){
+  //       return (
+  //         <p className="text-blue-600 font-bold">{"="}</p>
+  //       )
+  //     }
+  //   }
+  // },
   {
     header: "Intl Threshold",
     cell: ({row}) => {

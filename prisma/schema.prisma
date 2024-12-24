@@ -194,7 +194,7 @@ model Result {
   test_id       String
   test          Test    @relation(fields: [test_id], references: [id])
   line_id       String
-  line          Line      @relation(fields: [line_id], references: [id])
+  line          Line      @relation(fields: [line_id], references: [id], onDelete: Cascade)
   product_id    String
   product       Product  @relation(fields: [product_id], references: [id])
   batch_id      String

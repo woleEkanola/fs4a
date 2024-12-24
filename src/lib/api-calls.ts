@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IApiError, IApiResponse, IBatch, IFeedback, IFeedbackResponse, ILine, IProduct, IQuestion, IResult, ITest, IValidationError } from "./models/models";
-import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, singleIdSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, singleIdSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateLineSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 
 
 async function handleValidationResponse (response: Response) {
@@ -260,3 +260,10 @@ export const getSingleBatch = async (id: string): Promise<IApiResponse<IBatch>> 
 export const getTestResltDetails = async(result_id: string):Promise<IApiResponse<IResult>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test-result/"+result_id, {method: "GET"}))
 }
+
+export const updateLine = async (id: string, data: z.infer<typeof updateLineSchema>): Promise<IApiResponse<ILine>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line/" + id, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  }));
+};

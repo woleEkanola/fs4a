@@ -63,12 +63,26 @@ export const lineSchema = z.object({
   great: z.string().optional(),
 });
 
+export const updateLineSchema = z.object({
+  name: z.string(),
+  data_type: z.string(),
+  description: z.string(),
+  options: z.string().optional(),
+  priority_level: z.coerce.number().optional(),
+  intl_threshold: z.coerce.number().optional(),
+  value: z.number().optional(),
+  good: z.string().optional(),
+  bad: z.string().optional(),
+  great: z.string().optional(),
+});
+
 export const questionSchema = z.object({
   name: z.string(),
   data_type: z.string(),
   feedback_id: z.string(),
   description: z.string(),
   value: z.number().optional(),
+
 });
 
 export const singleTestSchema = z.object({ id: z.string() });

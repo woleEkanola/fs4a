@@ -30,7 +30,7 @@ import FormatDate from "@/components/FormatDate";
 import React from "react";
 import { ITest } from "@/lib/models/models";
 import { toast } from "@/components/ui/use-toast";
-import { deleteBatch } from "@/lib/api-calls";
+import { deleteBatch, deleteTest } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
@@ -51,12 +51,12 @@ const HandleDelete = ({ test }: DeleteProps) => {
   const queryClient = useQueryClient();
 
   const handleDelete = async (id: string) => {
-    const { data, error, validationErrors } = await deleteBatch(id);
+    const { data, error, validationErrors } = await deleteTest(id);
 
     if (data) {
       toast({
         variant: "default",
-        description: "Batch deleted successfully",
+        description: "Test deleted successfully",
       });
       queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_ALL_TESTS] });
     }
@@ -64,7 +64,7 @@ const HandleDelete = ({ test }: DeleteProps) => {
     if (error) {
       toast({
         variant: "destructive",
-        description: "Failed to delete batch",
+        description: "Failed to delete test",
       });
     }
 
@@ -72,7 +72,7 @@ const HandleDelete = ({ test }: DeleteProps) => {
       toast({
         variant: "destructive",
         description:
-          "Failed to Deleted Batch, please check that you have the permission",
+          "Failed to Deleted test, please check that you have the permission",
       });
     }
   };
@@ -80,14 +80,14 @@ const HandleDelete = ({ test }: DeleteProps) => {
   return (
     <Dialog>
       <DialogTrigger className="text-sm mx-2 cursor-pointer hover:font-semibold">
-        Delete Batch
+        Delete Test
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Are you absolutely sure?</DialogTitle>
           <DialogDescription>
             <div className="w-md  h-md p-4">
-              Are you sure you want to delete this product?
+              Are you sure you want to delete this test?
               <div className="flex justify-center items-center  p-3 gap-5">
                 <DialogClose>
                   <Button
@@ -146,11 +146,11 @@ export const testColumns: ColumnDef<ITest>[] = [
                     asChild
                     className="text-sm mx-2 my-2 cursor-pointer hover:font-semibold"
                   >
-                    <div>Edit Batch</div>
+                    <div>Edit Test</div>
                   </SheetTrigger>
                   <SheetContent className="w-1/3 overflow-y-scroll">
                     <SheetHeader className="flex text-start mb-5">
-                      <SheetTitle className="text-2xl">Edit Batch</SheetTitle>
+                      <SheetTitle className="text-2xl">Edit Test</SheetTitle>
                     </SheetHeader>
                     <EditTestForm
                       id={test.id}

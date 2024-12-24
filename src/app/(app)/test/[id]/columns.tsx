@@ -9,6 +9,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { ColumnDef } from "@tanstack/react-table";
 import FormatDate from "@/components/FormatDate";
 import React from "react";
@@ -18,6 +25,7 @@ import { deleteLine } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
+import UpdateLineForm from "@/components/UpdateLineForm";
 
 export type LineProps = {
   name: string;
@@ -115,6 +123,23 @@ export const columns: ColumnDef<ILine>[] = [
 
       return (
         <div className="flex gap-4">
+          
+          <Sheet>
+                  <SheetTrigger
+                    asChild
+                    className="bg-blue-500 text-white p-3 rounded-sm hover:bg-blue-400"
+                  >
+                    <Button className="bg-blue-500 text-white p-3 rounded-sm hover:bg-blue-400">Edit</Button>
+                  </SheetTrigger>
+                  <SheetContent className="w-1/3 overflow-y-scroll">
+                    <SheetHeader className="flex text-start mb-5">
+                      <SheetTitle className="text-2xl">Edit Line</SheetTitle>
+                    </SheetHeader>
+                    <UpdateLineForm
+                    line={line}
+                    />
+                  </SheetContent>
+                </Sheet>
           <HandleDelete line={line} />
         </div>
       );

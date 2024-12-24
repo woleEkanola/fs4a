@@ -65,8 +65,10 @@ const VegetablesAquaponic = ()=> {
               throw new Error("Batch result not found");
             }
           
-            const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
-            const passedTest = batchResult.result.filter(r => r.rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            // const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const totalTest = batchResult.result.length
+            // const passedTest = batchResult.result.filter(r => r.intl_rating === PROJECT_THRESHOLD.LESS).reduce((sum, line) => sum + (line.line.priority_level), 0)
+            const passedTest = batchResult.result.filter(r => r.intl_rating === PROJECT_THRESHOLD.LESS).length
             setRes({totalTest, passedTest});
 
           }

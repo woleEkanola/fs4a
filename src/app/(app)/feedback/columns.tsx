@@ -36,6 +36,7 @@ import { QUERY_KEY } from "@/lib/rbac";
 import EditTestForm from "@/components/EditTestForm";
 import Link from "next/link";
 import { Feedback, Questions } from "@prisma/client";
+import { format } from "date-fns";
 
 export type BatchProps = {
   name: string;
@@ -124,11 +125,7 @@ export const feedbackColumns: ColumnDef<Feedback & {questions: Questions[]}>[] =
     accessorKey: "created_at",
     header: "Created at",
     cell: ({ row }) => {
-      const date = row.original.created_at.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+      const date = format(row.original.created_at, "MMMM d,yyyy") ;
 
     return (
       <p>{date}</p>

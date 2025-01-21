@@ -68,7 +68,7 @@ const Tests = () => {
             </Button>
           </SheetTrigger>
 
-          <SheetContent className="w-2/3 sm:w-full">
+          <SheetContent className="w-2/3 sm:w-full overflow-y-scroll">
             <SheetHeader>
               <SheetTitle>Create New Question</SheetTitle>
             </SheetHeader>

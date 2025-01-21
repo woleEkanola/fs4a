@@ -7,12 +7,12 @@ import { feedbackColumns } from "./columns";
 import { useQuery } from "@tanstack/react-query";
 import { getFeedbacks, getTests } from "@/lib/api-calls";
 import { QUERY_KEY } from "@/lib/rbac";
-import { IFeedback } from "@/lib/models/models";
 import { Button } from "@/components/ui/button";
 import NewFeedbackForm from "@/components/NewFeedbackForm";
+import { Feedback, Questions } from "@prisma/client";
 
 const Tests = () => {
-  const [feedback, setFeedback] = useState<IFeedback[]>([]);
+  const [feedback, setFeedback] = useState<(Feedback & {questions: Questions[]})[]>([]);
 
   const { isLoading } = useQuery({
     queryKey: [QUERY_KEY.GET_ALL_FEEDBACK],

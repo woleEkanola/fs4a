@@ -60,7 +60,7 @@ const Tests = () => {
         <p>Feedback Description: </p>
         <p>{feedback?.description}</p>
       </div>
-      <div className="flex justify-end items-end float-right mx-5 my-2 overflow-hidden">
+      <div className="flex justify-end items-end float-right my-2 overflow-hidden">
         <Sheet>
           <SheetTrigger asChild>
             <Button className="ml-4 px-6 whitespace-nowrap bg-blue-600 text-white border">

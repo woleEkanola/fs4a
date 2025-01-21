@@ -12,15 +12,18 @@ import VegetationConvention from './horticulture';
 import NavSection from './navbar-section';
 import Harvest from './harvest';
 import Footer from './footer';
+import { useRouter } from 'next/navigation';
 
 const page = () => {
   const [productSlug, setProductSlug] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const hash = window.location.hash;
 
     if (hash) {
       setProductSlug(hash.substring(1));
+      router.push(`home/${hash.substring(1)}`);
     }
   }, []);
 

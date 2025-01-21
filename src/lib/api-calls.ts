@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IApiError, IApiResponse, IBatch, IFeedback, IFeedbackResponse, ILine, IProduct, IQuestion, IResult, ITest, IValidationError } from "./models/models";
 import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, singleIdSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateLineSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { Feedback, Questions } from "@prisma/client";
 
 
 async function handleValidationResponse (response: Response) {
@@ -97,7 +98,7 @@ export const getTests = async (): Promise<IApiResponse<ITest[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/test", { method: "GET" }));
 };
 
-export const getFeedbacks = async (): Promise<IApiResponse<IFeedback[]>> => {
+export const getFeedbacks = async (): Promise<IApiResponse<(Feedback & {questions: Questions[]})[]>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback", { method: "GET" }));
 };
 

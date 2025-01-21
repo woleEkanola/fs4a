@@ -1,5 +1,12 @@
-"use client";
+"use client"
 
+// import { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useFieldArray, useForm } from "react-hook-form"
+import { Trash2 } from 'lucide-react'
+
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Form,
   FormControl,
@@ -7,149 +14,250 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import React from "react";
-import { useForm } from "react-hook-form";
-import { useToast } from "@/components/ui/use-toast";
-import z from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Textarea } from "./ui/textarea";
-import { lineSchema, questionSchema } from "@/lib/models/validation-schema";
-import { createLine, createQuestion } from "@/lib/api-calls";
-import { useQueryClient } from "@tanstack/react-query";
-import { QUERY_KEY } from "@/lib/rbac";
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { QuestionSchema, questionSchema } from "@/lib/models/validation-schema"
+import { createQuestion } from "@/lib/api-calls"
+import { useToast } from "./ui/use-toast"
+import { useQueryClient } from "@tanstack/react-query"
+import { z } from "zod"
+import { QUERY_KEY } from "@/lib/rbac"
 
 interface LineFormProps {
   test_id: string;
 }
 
-const NewQuestionForm = (props: LineFormProps) => {
+export default function QuestionBuilder({test_id}: LineFormProps) {
+  const form = useForm<QuestionSchema>({
+    resolver: zodResolver(questionSchema),
+    defaultValues: {
+      text: "",
+      feedback_id: test_id,
+      type: "text",
+      isRequired: false,
+      options: [
+      ],
+    },
+  })
+
+  const { fields, append, remove } = useFieldArray({
+    name: "options",
+    control: form.control,
+  })
+
+  const questionType = form.watch("type")
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  type TFormData = z.infer<typeof questionSchema>;
 
-            type TFormData = z.infer<typeof questionSchema>;
+  const onSubmit = async (input: TFormData) => {
+    const { data, error, validationErrors } = await createQuestion(input);
 
-            const form = useForm<TFormData>({ resolver: zodResolver(questionSchema) });
+    if (data) {
+      toast({
+        variant: "default",
+        description: "Question created successfully!",
+        title: "Success"
+      });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_FEEDBACK] });
+      form.reset();
+    } else {
+      console.error("Failed to Create Question", error);
 
-            const onSubmit = async (input: TFormData) => {
-              const { data, error, validationErrors } = await createQuestion(input);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to create Question.",
+      });
+    }
 
-              if (data) {
-                toast({
-                  variant: "default",
-                  description: "Question created successfully!",
-                  title: "Success"
-                });
-                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_FEEDBACK] });
-                form.reset();
-              } else {
-                console.error("Failed to Create Question", error);
+    if (validationErrors?.length) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: validationErrors[0].message
+      });
 
-                toast({
-                  variant: "destructive",
-                  title: "Error",
-                  description: "Failed to create Question.",
-                });
-              }
+      return;
+    }
+  };
 
-              if (validationErrors?.length) {
-                toast({
-                  variant: "destructive",
-                  title: "Error",
-                  description: validationErrors[0].message
-                });
+  return (
+    <div className="w-full border-none mt-8 mx-auto">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error("form error: ", error))}>
+          <Card>
+            <CardContent className="space-y-6">
+              {/* Question Text */}
+              <FormField
+                control={form.control}
+                name="text"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Question Text</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter your question here" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                return;
-              }
-            };
+              {/* Question Type */}
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Question Type</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select question type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="multiple_choice">Multiple Choice</SelectItem>
+                        <SelectItem value="text">Text</SelectItem>
+                        <SelectItem value="number">Number</SelectItem>
+                        <SelectItem value="boolean">Yes/No</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            return (
-              <div>
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error(error))} className="form mt-5">
-                    <div className="flex flex-col gap-4 items-cente">
+              {/* Multiple Choice Options */}
+              {questionType === "multiple_choice" && (
+                <div className="space-y-4">
+                  <FormLabel>Options</FormLabel>
+                  {fields.map((field, index) => (
+                    <div key={field.id} className="flex items-center gap-2">
                       <FormField
                         control={form.control}
-                        name="feedback_id"
-                        defaultValue={props.test_id}
+                        name={`options.${index}.value`}
                         render={({ field }) => (
-                          <FormItem
-                            className="w-full hidden">
-                            <FormLabel> Test Id </FormLabel>
+                          <FormItem className="flex-1">
                             <FormControl>
-                              <Input placeholder="Please enter product name" {...field} />
+                              <Input placeholder="Enter option text" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem
-                            className="w-full">
-                            <FormLabel> Question Name </FormLabel>
-                            <FormControl>
-                              <Input placeholder="Please enter line name" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="data_type"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel> Select Data Type </FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value as string}>
-                              <FormControl>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Choose a Data Type" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                <SelectItem key="text" value="text">Text</SelectItem>
-                                <SelectItem key="number" value="number">Number</SelectItem>
-                                <SelectItem key="trueOrFalse" value="trueOrFalse">TrueOrFalse</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="description"
-                        render={({ field }) => (
-                          <FormItem
-                            className="w-full">
-                            <FormLabel> Question Description </FormLabel>
-                            <FormControl>
-                              <Textarea placeholder="Please enter line description" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <div className="flex justify-end my-3">
-                        <Button type="submit"
-                          disabled={form.formState.isSubmitting}
-                          className="text-sm text-white bg-blue-500 py-2 px-4 create-button border border-1 border-blue rounded-sm hover:bg-blue-600 w-full">
-                          Create Question
-                        </Button>
-                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => fields.length > 2 && remove(index)}
+                        disabled={fields.length <= 2}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
                     </div>
-                  </form>
-                </Form>
-              </div>
-            );
-};
+                  ))}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => append({ id: crypto.randomUUID(), value: "" })}
+                    className="w-full"
+                  >
+                    Add Option
+                  </Button>
+                </div>
+              )}
 
-export default NewQuestionForm;
+              {/* Required Toggle */}
+              <FormField
+                control={form.control}
+                name="isRequired"
+                render={({ field }) => (
+                  <FormItem className="flex items-center justify-between">
+                    <FormLabel>Required Question</FormLabel>
+                    <FormControl>
+                      <Switch
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+            <CardFooter>
+              <Button type="submit" className="w-full">
+                Save Question
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </Form>
+
+      {/* Preview Section */}
+      {/* {questionText && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Question Preview</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <p className="font-medium">
+                {questionText}
+                {isRequired && <span className="text-red-500 ml-1">*</span>}
+              </p>
+              {questionType === "multiple_choice" && options && (
+                <div className="space-y-2">
+                  {options.map((option) => (
+                    <div key={option.id} className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="preview"
+                        id={`preview-${option.id}`}
+                        disabled
+                      />
+                      <FormLabel htmlFor={`preview-${option.id}`}>
+                        {option.value || "Empty option"}
+                      </FormLabel>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {questionType === "text" && (
+                <Input disabled placeholder="Text answer" />
+              )}
+              {questionType === "number" && (
+                <Input type="number" disabled placeholder="Number answer" />
+              )}
+              {questionType === "boolean" && (
+                <div className="flex gap-4">
+                  <div className="flex items-center gap-2">
+                    <input type="radio" name="preview-bool" id="preview-yes" disabled />
+                    <FormLabel htmlFor="preview-yes">Yes</FormLabel>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <input type="radio" name="preview-bool" id="preview-no" disabled />
+                    <FormLabel htmlFor="preview-no">No</FormLabel>
+                  </div>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )} */}
+    </div>
+  )
+}
 

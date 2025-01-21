@@ -173,10 +173,36 @@ model Line {
   @@map(name: "lines")
 }
 
+// model Questions {
+//   id            String    @id @default(uuid())
+//   name          String
+//   data_type     String
+//   description   String?
+//   feedback_id   String
+//   feedback      Feedback  @relation(fields: [feedback_id], references: [id])
+//   feedbackResponse FeedbackResponse[]
+//   created_at    DateTime  @default(now())
+//   updated_at    DateTime  @updatedAt
+//   deleted_at    DateTime?
+
+//   @@index([deleted_at])
+//   @@map(name: "questions")
+// }
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TEXT
+  NUMBER
+  BOOLEAN
+}
+
 model Questions {
   id            String    @id @default(uuid())
-  name          String
-  data_type     String
+  name          String    // question text
+  type          String? // "multiple_choice", "text", "number", "boolean"
+  is_required   Boolean   @default(false)
+  options       Json?     // store multiple choice options as JSON array
+  data_type     String    // keeping for backward compatibility if needed
   description   String?
   feedback_id   String
   feedback      Feedback  @relation(fields: [feedback_id], references: [id])
@@ -188,6 +214,7 @@ model Questions {
   @@index([deleted_at])
   @@map(name: "questions")
 }
+
 
 model Result {
   id            String    @id @default(uuid())

@@ -97,15 +97,15 @@ export function FeedbackForm({ feedback, batch_id, product_id, onSubmit }: Feedb
   return (
     <Card className="w-full max-w-3xl mx-auto">
       <CardHeader>
-        <CardTitle>{feedback.name}</CardTitle>
-        {feedback.description && (
-          <CardDescription>{feedback.description}</CardDescription>
+        <CardTitle>{feedback?.name}</CardTitle>
+        {feedback?.description && (
+          <CardDescription>{feedback?.description}</CardDescription>
         )}
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-8">
-            {feedback.questions.map((question) => (
+            {feedback?.questions?.map((question) => (
               <div key={question.id} className="space-y-4">
                 {renderQuestion(question)}
               </div>

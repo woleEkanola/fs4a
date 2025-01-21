@@ -28,7 +28,6 @@ import { ColumnDef } from "@tanstack/react-table";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import FormatDate from "@/components/FormatDate";
 import React from "react";
-import { IFeedback, ITest } from "@/lib/models/models";
 import { toast } from "@/components/ui/use-toast";
 import { deleteBatch } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
@@ -36,6 +35,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
 import EditTestForm from "@/components/EditTestForm";
 import Link from "next/link";
+import { Feedback, Questions } from "@prisma/client";
 
 export type BatchProps = {
   name: string;
@@ -44,7 +44,7 @@ export type BatchProps = {
 };
 
 interface DeleteProps {
-  test: IFeedback;
+  test: Feedback;
 }
 
 const HandleDelete = ({ test }: DeleteProps) => {
@@ -111,7 +111,7 @@ const HandleDelete = ({ test }: DeleteProps) => {
   );
 };
 
-export const feedbackColumns: ColumnDef<IFeedback>[] = [
+export const feedbackColumns: ColumnDef<Feedback & {questions: Questions[]}>[] = [
   {
     accessorKey: "name",
     header: "Name",
@@ -123,7 +123,17 @@ export const feedbackColumns: ColumnDef<IFeedback>[] = [
   {
     accessorKey: "created_at",
     header: "Created at",
-    cell: ({ row }) => <FormatDate date={row.original.created_at} />,
+    cell: ({ row }) => {
+      const date = row.original.created_at.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+
+    return (
+      <p>{date}</p>
+    )
+  }
   },
   {
     id: "actions",

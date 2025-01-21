@@ -1,14 +1,18 @@
 "use client"
 import FormatDate from "@/components/FormatDate";
+import { QuestionnairePrompt } from "@/components/QuestionnairePrompt";
 import ResultBars from "@/components/ResultBars";
-import { getSingleProductByname } from "@/lib/api-calls";
+import { getFeedbacks, getSingleProductByname } from "@/lib/api-calls";
 import { PROJECT_THRESHOLD } from "@/lib/constants";
 import { IProduct } from "@/lib/models/models";
 import { QUERY_KEY } from "@/lib/rbac";
+import { Feedback, Questions } from "@prisma/client";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import HeroContainer from "../food-safety";
+import HeroPage from "../aquaponics";
 
 export interface ITestResultArray {
     testName: string;
@@ -21,18 +25,44 @@ export interface ITestResultArray {
 
 const CatFishAquaponic = ()=> {
     const [product, setProduct] = useState<IProduct>()
+    const [feedback, setFeedback] = useState<(Feedback & {questions: Questions[]})[]>([]);
+    
     const [res, setRes] = useState<{
       totalTest: number;
       passedTest: number;
   }>()
   const pathName = usePathname();
   const slug = pathName.split('/').filter(Boolean).pop();
+  const lastestBatch = product?.batch.find((prod) => prod.latest)
+
+    useQuery({
+      queryKey: [QUERY_KEY.GET_ALL_FEEDBACK],
+      queryFn: async () => {
+        const { data, error, validationErrors } = await getFeedbacks();
+  
+        if (validationErrors?.length) {
+          console.error(validationErrors[0].message);
+  
+          return;
+        }
+  
+        if (error) {
+          console.error(error);
+  
+          return;
+        }
+  
+        if (data) {
+          setFeedback(data);
+        }
+  
+        return data;
+      },
+    });
 
   if(!slug){
     return <div>No slug provided</div>
   }
-
-    
 
     const {isLoading} = useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT_BY_NAME],
@@ -87,6 +117,12 @@ const CatFishAquaponic = ()=> {
         <section className="px-4 font-manrope">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
+      {/* <HeroContainer/> */}
+      <HeroPage/>
+
+
+
+      {/* <FeedbackForm feedback={feedback[0]} onSubmit={onSubmit} /> */}
    
       <div className="flex items-center gap-4">
         <div className="border p-4 shadow-md rounded-xl">
@@ -112,6 +148,8 @@ const CatFishAquaponic = ()=> {
         Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
         </div>
       </div> : <div>No results</div>}
+
+      <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch?.id as string} product_id={product.id} />
 
 
         </section>

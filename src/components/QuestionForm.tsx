@@ -12,20 +12,21 @@ import { Input } from "@/components/ui/input";
 import React, { useState } from 'react'
 import z from "zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { IProduct, IQuestion } from "@/lib/models/models";
+import { IProduct } from "@/lib/models/models";
 import { createFeedbackResponse, getFeedbacks } from "@/lib/api-calls";
 import { QUERY_KEY } from "@/lib/rbac";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { feedbackResponseSchema } from "@/lib/models/validation-schema";
 import { useToast } from "./ui/use-toast";
+import { Questions } from "@prisma/client";
 
 type Props = {
   product: IProduct;
 }
 
 const QuestionForm = (props: Props) => {
-  const [questions, setQuestions] = useState<IQuestion[]>()
+  const [questions, setQuestions] = useState<Questions[]>()
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -96,7 +97,7 @@ const QuestionForm = (props: Props) => {
         <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error(error))} className="form mt-5">
 
       <div>
-          {questions?.map((question: IQuestion, index) => {
+          {questions?.map((question: Questions, index) => {
             return (
               <div>
                 <div className="my-4 flex gap-2 items-start">

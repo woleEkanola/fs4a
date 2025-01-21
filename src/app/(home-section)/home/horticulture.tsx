@@ -34,9 +34,9 @@ const VegetationConvention = () => {
           there is limited emphasis on food safety
            and maintaining the quality of the produce.
           </p>
-        <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
+        {/* <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
          Learn More
-       </Button>
+       </Button> */}
         </div>
         <div className='flex-col justify-center mt-6 md:mt-16'>
         <Image

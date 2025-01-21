@@ -36,6 +36,19 @@ export const feedbackResponseSchema = z.object({
   ),
 });
 
+export const feedbackResponseSchema2 = z.object({
+  product_id: z.string(),
+  feedback_id: z.string(),
+  batch_id: z.string(),
+  questions: z.array(
+    z.object({
+      question_id: z.string(),
+      value: z.coerce.string(),
+      comment: z.string().optional(),
+    })
+  ),
+});
+
 export const resultSchema = z.object({
   product_id: z.string(),
   test_id: z.string(),
@@ -74,15 +87,6 @@ export const updateLineSchema = z.object({
   good: z.string().optional(),
   bad: z.string().optional(),
   great: z.string().optional(),
-});
-
-export const questionSchema = z.object({
-  name: z.string(),
-  data_type: z.string(),
-  feedback_id: z.string(),
-  description: z.string(),
-  value: z.number().optional(),
-
 });
 
 export const singleTestSchema = z.object({ id: z.string() });
@@ -128,3 +132,30 @@ export const latestBatchSchema = z.object({
   latest: z.boolean(),
   product_id: z.string()
 });
+
+// export const questionSchema = z.object({
+//   name: z.string(),
+//   data_type: z.string(),
+//   feedback_id: z.string(),
+//   description: z.string(),
+//   value: z.number().optional(),
+
+// });
+
+export const questionSchema = z.object({
+  text: z.string().min(1, "Question text is required"),
+  type: z.string().optional(),
+  feedback_id: z.string(),
+  description: z.string().optional(),
+  isRequired: z.boolean().default(false),
+  options: z.array(
+    z.object({
+      id: z.string(),
+      value: z.string().min(1, "Option text is required")
+    })
+  ).optional()
+})
+
+export type QuestionSchema = z.infer<typeof questionSchema>
+
+

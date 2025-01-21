@@ -1,15 +1,18 @@
 "use client"
 import FormatDate from "@/components/FormatDate";
+import { QuestionnairePrompt } from "@/components/QuestionnairePrompt";
 import ResultBars from "@/components/ResultBars";
-import { getSingleProductByname } from "@/lib/api-calls";
+import { getFeedbacks, getSingleProductByname } from "@/lib/api-calls";
 import { PROJECT_THRESHOLD } from "@/lib/constants";
 import { IProduct } from "@/lib/models/models";
 import { QUERY_KEY } from "@/lib/rbac";
 import { calculateTestResult } from "@/lib/utils";
+import { Feedback, Questions } from "@prisma/client";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import HeroVegetation from "../vegetation-page";
 
 export interface ITestResultArray {
     testName: string;
@@ -30,6 +33,33 @@ const VegetablesAquaponic = ()=> {
   }>()
   const pathName = usePathname();
   const slug = pathName.split('/').filter(Boolean).pop();
+    const [feedback, setFeedback] = useState<(Feedback & {questions: Questions[]})[]>([]);
+    const lastestBatch = product?.batch.find((prod) => prod.latest)
+    
+        useQuery({
+          queryKey: [QUERY_KEY.GET_ALL_FEEDBACK],
+          queryFn: async () => {
+            const { data, error, validationErrors } = await getFeedbacks();
+      
+            if (validationErrors?.length) {
+              console.error(validationErrors[0].message);
+      
+              return;
+            }
+      
+            if (error) {
+              console.error(error);
+      
+              return;
+            }
+      
+            if (data) {
+              setFeedback(data);
+            }
+      
+            return data;
+          },
+        });
 
   if(!slug){
     return <div>No slug provided</div>
@@ -92,6 +122,7 @@ const VegetablesAquaponic = ()=> {
         <section className="px-4 font-manrope">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
+      <HeroVegetation/>
    
       <div className="flex items-center gap-4">
         <div className="border p-4 shadow-md rounded-xl">
@@ -118,6 +149,7 @@ const VegetablesAquaponic = ()=> {
         </div>
       </div> : <div>No results</div>}
 
+        <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch?.id as string} product_id={product.id} />
 
         </section>
     )

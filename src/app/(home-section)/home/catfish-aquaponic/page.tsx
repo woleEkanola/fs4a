@@ -128,7 +128,6 @@ const CatFishAquaponic = ()=> {
       <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
       {res?.totalTest as number > 0 ? <div>
         <div>
-          <p>This is id: {lastestBatch?.id}</p>
           <ResultBars passedTests={res?.passedTest as number} />
         </div>
         <div className="my-3 italic">

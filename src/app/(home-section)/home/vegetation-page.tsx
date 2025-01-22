@@ -8,6 +8,16 @@ const HeroVegetation = () => {
   return (
     <div className="py-10 px-5 lg:px-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start space-y-10 md:space-y-0 md:space-x-10">
+      <div className="md:w-1/3 flex justify-center">
+          <Image
+            src="/fs4anew.jpg"
+            alt="Aquaponics"
+            width={300}
+            height={300}
+            objectFit="cover"
+            className=""
+            />
+        </div>
         <div className="md:w-2/3">
           <div className="flex items-center space-x-2">
             <Image
@@ -21,7 +31,7 @@ const HeroVegetation = () => {
               Aquaponics Vegetable Value Chain
             </h1>
           </div>
-          <p className="text-sm leading-6 text-gray-700 mt-4">
+          <p className="leading-6 text-gray-800 mt-4">
             Plants grown in aquaponics systems, or in the hydroponic
             component of these systems, primarily obtain their essential
             nutrients from fish wastewater, which acts as a natural fertilizer.
@@ -29,30 +39,14 @@ const HeroVegetation = () => {
             supplemental micronutrients, such as iron, are often required to
             ensure optimal plant health and growth.
           </p>
-          <p className="text-sm leading-6 text-gray-700 mt-4">
+          <p className="leading-6 text-gray-800 mt-1">
             These micronutrients support specific physiological functions
             that may not be adequately provided by the fish wastewater alone.
             All other micro- and macronutrients necessary for plant growth are
             generally supplied through the fish effluent, including those
             produced via the nitrification process.
           </p>
-          <div className="flex flex-col items-center md:flex-row gap-6 mt-6">
-            {/* <Image
-              src="/vegetation.png"
-              alt="Aquaculture System"
-              width={200}
-              height={30}
-              className="rounded-lg"
-            /> */}
-            <Image
-              src="/truq.png"
-              alt="Aquaculture System"
-              width={300}
-              height={300}
-              className="rounded-lg"
-            />
-          </div>
-          <div className="flex justify-center">
+          <div className="flex justify-start">
             <Link href={"https://aglobedc.org/incitis-food/"}>
               <Button className="bg-[#069249] mt-6  text-white flex justify-center items-center">
                 Learn More
@@ -61,15 +55,7 @@ const HeroVegetation = () => {
             
           </div>
         </div>
-        <div className="md:w-1/3 flex justify-center mt-6 md:mt-16">
-          <Image
-            src="/growingplant.jpg"
-            alt="Aquaculture System"
-            width={300}
-            height={500}
-            className="rounded-lg object-cover h-auto"
-          />
-        </div>
+        
       </div>
     </div>
   );

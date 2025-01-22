@@ -10,7 +10,7 @@ const HeroConvention = () => {
       
         <div className="md:w-1/2">
           <Image
-            src="/waterplant.jpg"
+            src="/catfish-aquaculture.jpg"
             alt="Aquaculture System"
             width={400}
             height={350}
@@ -30,7 +30,7 @@ const HeroConvention = () => {
               Conventional Aquaculture Value Chain
             </h1>
           </div>
-          <p className="text-sm leading-8 text-gray-700 mt-11">
+          <p className="leading-8 text-gray-800 mt-11">
             The conventional aquaculture value chain includes practices such as raising fish in earthen ponds, 
             concrete tanks, or collapsible tanks in a stagnant state. Fresh water is often replaced in the tanks 
             every two to three days with the wastewater (effluent) released into the environment. Harvested catfish 

@@ -1,5 +1,6 @@
 "use client"
 import Image from 'next/image';
+import Link from 'next/link';
 import React, { useEffect, useState, useRef } from 'react';
 import { FaCheck } from 'react-icons/fa';
 
@@ -67,10 +68,11 @@ const Navbar = () => {
             <FaCheck className='ml-2' size={10} />
           </div>
           {openDropdown === 'Products' && (
-            <div className='absolute top-full left-0 mt-2 bg-white shadow-md p-2 rounded'>
-              <p className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Product 1</p>
-              <p className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Product 2</p>
-              <p className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Product 3</p>
+            <div className='absolute flex flex-col gap-2 top-full left-0 mt-2 bg-white shadow-md p-2 rounded'>
+              <Link href={"home/catfish-aquaponic"}  className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Catfish-Aquaponic</Link>
+              <Link href={"home/catfish-conventional-aquaculture"} className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Catfish-Conventional-Aquaculture</Link>
+              <Link href={"home/vegetables-aquaponic"} className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Vegetables-Aquaponic</Link>
+              <Link href={"home/vegetables-horticulture"} className='cursor-pointer py-1 px-2 hover:bg-gray-100'>Vegetable-Horticulture</Link>
             </div>
           )}
         </div>

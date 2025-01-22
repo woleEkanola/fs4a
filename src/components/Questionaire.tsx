@@ -29,6 +29,8 @@ export function FeedbackForm({ feedback, batch_id, product_id, onSubmit }: Feedb
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  console.error("tete: ", batch_id);
+
   // Create a dynamic validation schema based on required questions
   const validationSchema = z.object({
     responses: z.record(z.string())

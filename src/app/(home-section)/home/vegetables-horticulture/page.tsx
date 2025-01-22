@@ -114,26 +114,11 @@ const VegetablesHorticulture = ()=> {
 
     if(product){ 
       return (
-        <section className="px-4 font-manrope">
+        <section className="px-4 font-manrope py-4">
             <h2 className="font-semibold text-2xl text-center my-4">Product</h2>
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
       <VegetationConvention />
    
-      <div className="flex items-center gap-4">
-        <div className="border p-4 shadow-md rounded-xl">
-            <Image src={product.image} alt="prod-img" width={120} height={150} style={{width: "120px", height: "150px"}} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <div>
-            <p className="font-bold">Product Name:</p>
-            <p>{product?.name}</p>
-          </div>
-          <div>
-            <p className="font-bold">Product Description:</p>
-            <p>{product?.description}</p>
-          </div>
-        </div>
-      </div>
       <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
       {res?.totalTest as number > 0 ? <div>
         <div>
@@ -144,7 +129,7 @@ const VegetablesHorticulture = ()=> {
         </div>
       </div> : <div>No results</div>}
 
-        <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch?.id as string} product_id={product.id} />
+        {lastestBatch?.id && <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch?.id as string} product_id={product.id} />}
 
         </section>
     )

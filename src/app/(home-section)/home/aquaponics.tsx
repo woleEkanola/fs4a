@@ -10,7 +10,7 @@ const HeroPage = () => {
 
       <div className="flex-1 w-full md:w-[45%] md:h[25%] h-96 relative">
         <Image
-          src="/fs4anew.jpg"
+          src="/truq.png"
           alt="Aquaponics"
           layout="fill"
           objectFit="cover"
@@ -18,7 +18,6 @@ const HeroPage = () => {
         />
       </div>
       <div className="flex-1 w-full h-96 bg-[#f4f5f0] p-4 py-10 lg:p-10 flex flex-col justify-center text-start">
-        <p className="text-green-500 text-sm font-semibold ">USE CASE (UC) 3</p>
         <h1 className="text-green-900 text-xl md:text-2xl font-bold leading-tight mb-4">
           Aquaponics (Fish) Value Chain
         </h1>

@@ -122,14 +122,14 @@ const VegetablesHorticulture = ()=> {
       <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
       {res?.totalTest as number > 0 ? <div>
         <div>
-          <ResultBars passedTests={2} />
+          <ResultBars passedTests={res?.passedTest as number} />
         </div>
         <div className="my-3 italic">
         Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
         </div>
       </div> : <div>No results</div>}
 
-        {lastestBatch?.id && <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch?.id as string} product_id={product.id} />}
+        {lastestBatch?.id && <QuestionnairePrompt feedback={feedback.find(f => f.latest)!} batch_id={lastestBatch?.id as string} product_id={product.id} />}
 
         </section>
     )

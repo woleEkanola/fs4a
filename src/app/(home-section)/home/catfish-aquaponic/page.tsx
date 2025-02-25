@@ -67,7 +67,7 @@ const CatFishAquaponic = ()=> {
     const {isLoading} = useQuery({
         queryKey: [QUERY_KEY.GET_SINGLE_PRODUCT_BY_NAME],
         queryFn: async () => {
-          const { data, error, validationErrors } = await getSingleProductByname({name: slug});
+          const { data, error, validationErrors } = await getSingleProductByname({name: "New Prod"});
     
           if (validationErrors?.length) {
             console.error(validationErrors[0].message);
@@ -135,7 +135,7 @@ const CatFishAquaponic = ()=> {
         </div>
       </div> : <div>No results</div>}
 
-      {lastestBatch?.id && <QuestionnairePrompt feedback={feedback[0]} batch_id={lastestBatch.id} product_id={product.id} />}
+      {lastestBatch?.id && <QuestionnairePrompt feedback={feedback.find(f => f.latest)!} batch_id={lastestBatch.id} product_id={product.id} />}
 
 
         </section>

@@ -27,7 +27,7 @@ const ResultBars: React.FC<ResultBarsProps> = ({ passedTests }) => {
               <div className="font-semibold w-28 text-sm flex items-center">
                   <span >{bar.label}</span>
                   {(passedTests >= 3 && passedTests === bar.score) || (passedTests < 3 && bar.score === 3) ? (
-                              <FaStar className="text-black" size={24} />
+                              <FaStar className="text-black ml-4" size={36} />
                             ) : (
                               <div className="w-4" />
                             )}

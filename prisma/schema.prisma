@@ -138,6 +138,7 @@ model Feedback {
   name          String
   description   String?
   comment       String?
+  latest        Boolean  @default(false)
   questions     Questions[]
   feedbackResponse FeedbackResponse[]
   product_id    String?

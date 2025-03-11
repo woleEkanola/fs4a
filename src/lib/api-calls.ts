@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IApiError, IApiResponse, IBatch, IFeedback, IFeedbackResponse, ILine, IProduct, IQuestion, IResult, ITest, IValidationError } from "./models/models";
-import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, lineSchema, productSchema, questionSchema, resultSchema, singleIdSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateLineSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
+import { batchSchema, feedbackResponseSchema, feedbackSchema, getProductByNameSchema, latestBatchSchema, latestFeedbackSchema, lineSchema, productSchema, questionSchema, resultSchema, singleIdSchema, testSchema, updateBatchSchema, updateFeedbackSchema, updateLineSchema, updateProductSchema, updateTestSchema } from "./models/validation-schema";
 import { Feedback, Questions } from "@prisma/client";
 
 
@@ -245,6 +245,13 @@ export const getSingleResult = async (id: string): Promise<IApiResponse<IResult>
 export const updateToLatestBatch = async (id: string, data: z.infer<typeof latestBatchSchema>): Promise<IApiResponse<IBatch>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/batch/latest/" + id, {
     method: "PATCH",
+    body: JSON.stringify(data),
+  }));
+};
+
+export const updateToLatestFeedback = async (data: z.infer<typeof latestFeedbackSchema>): Promise<IApiResponse<IBatch>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/feedback/latest", {
+    method: "POST",
     body: JSON.stringify(data),
   }));
 };

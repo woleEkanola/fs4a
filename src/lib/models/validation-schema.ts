@@ -133,6 +133,10 @@ export const latestBatchSchema = z.object({
   product_id: z.string()
 });
 
+export const latestFeedbackSchema = z.object({
+  id: z.string()
+});
+
 // export const questionSchema = z.object({
 //   name: z.string(),
 //   data_type: z.string(),

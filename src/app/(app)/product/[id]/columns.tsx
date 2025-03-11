@@ -225,6 +225,7 @@ export const columns: ColumnDef<IBatch>[] = [
   },
   {
     id: "status",
+    header: "Status",
     cell: ({row}) => {
       const batch = row.original;
       if(batch.latest){

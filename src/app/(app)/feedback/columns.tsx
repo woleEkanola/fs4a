@@ -29,7 +29,7 @@ import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import FormatDate from "@/components/FormatDate";
 import React from "react";
 import { toast } from "@/components/ui/use-toast";
-import { deleteBatch } from "@/lib/api-calls";
+import { deleteBatch, updateToLatestFeedback } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
@@ -46,6 +46,10 @@ export type BatchProps = {
 
 interface DeleteProps {
   test: Feedback;
+}
+
+interface LatestFeedbackProps {
+  id: string
 }
 
 const HandleDelete = ({ test }: DeleteProps) => {
@@ -112,6 +116,44 @@ const HandleDelete = ({ test }: DeleteProps) => {
   );
 };
 
+const HandleLatestBatch = ({ id }: LatestFeedbackProps) => {
+  const queryClient = useQueryClient();
+
+  const handleLatest = async () => {
+    const { data, error, validationErrors } = await updateToLatestFeedback({id});
+
+    if (data) {
+      toast({
+        variant: "default",
+        description: "Feedback set to latest",
+      });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_ALL_FEEDBACK] });
+      // queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_ALL_BATCHES] });
+    }
+
+    if (error) {
+      toast({
+        variant: "destructive",
+        description: "Failed to set to latest",
+      });
+    }
+
+    if (validationErrors) {
+      toast({
+        variant: "destructive",
+        description:
+          "Failed to Deleted feedback, please check that you have the permission",
+      });
+    }
+  };
+
+  return (
+    <div>
+      <button className="text-sm mx-2 cursor-pointer hover:font-semibold" onClick={()=>handleLatest() }>Set to Latest</button>
+    </div>
+  );
+};
+
 export const feedbackColumns: ColumnDef<Feedback & {questions: Questions[]}>[] = [
   {
     accessorKey: "name",
@@ -131,6 +173,18 @@ export const feedbackColumns: ColumnDef<Feedback & {questions: Questions[]}>[] =
       <p>{date}</p>
     )
   }
+  },
+  {
+    id: "status",
+    header: "Status",
+    cell: ({row}) => {
+      const batch = row.original;
+      if(batch.latest){
+      return(
+        <div className="bg-blue-600 inline-block rounded-md text-white px-3 py-1">Latest</div>
+      )
+    }
+    }
   },
   {
     id: "actions",
@@ -175,6 +229,9 @@ export const feedbackColumns: ColumnDef<Feedback & {questions: Questions[]}>[] =
                 <HandleDelete test={test} />
               </DropdownMenuItem>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <HandleLatestBatch id={test.id} />
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

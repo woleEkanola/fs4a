@@ -195,6 +195,20 @@ export const createQuestion = async (input: z.infer<typeof questionSchema>): Pro
   }));
 };
 
+export const updateQuestion = async (
+  id: string,
+  input: z.infer<typeof questionSchema>,
+): Promise<IApiResponse<IQuestion>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + `/api/question/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+    }),
+  )
+}
+
 export const deleteLine = async (id: string): Promise<IApiResponse<ILine>> => {
   return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + "/api/line/" + id, {
     method: "DELETE",

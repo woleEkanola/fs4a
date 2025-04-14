@@ -107,7 +107,7 @@ const VegetablesAquaponic = ()=> {
           }
       });
 
-      if(isLoading){
+      if(!product){
 
         return(
           <div className="flex items-center justify-center min-h-screen dark:bg-gray-900">

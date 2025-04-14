@@ -7,14 +7,14 @@ import { questionColumns } from "./columns";
 import { useQuery } from "@tanstack/react-query";
 import { getSingleFeedback, getSingleTest } from "@/lib/api-calls";
 import { QUERY_KEY } from "@/lib/rbac";
-import { IFeedback, ILine, IQuestion, ITest } from "@/lib/models/models";
+import { IEditQuestion, IFeedback, ILine, IQuestion, ITest } from "@/lib/models/models";
 import { Button } from "@/components/ui/button";
 import { useParams } from "next/navigation";
 import NewQuestionForm from "@/components/NewQuestionForm";
 
 const Tests = () => {
   const [feedback, setFeedback] = useState<IFeedback>();
-  const [questions, setQuestionss] = useState<IQuestion[]>([]);
+  const [questions, setQuestionss] = useState<IEditQuestion[]>([]);
   const params = useParams() as { id: string };
 
   const { isLoading } = useQuery({

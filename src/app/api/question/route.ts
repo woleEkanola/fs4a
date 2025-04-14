@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
       text, 
       type, 
       isRequired, 
+      allowMultiple,
       options, 
       feedback_id, 
       description 
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
         name: text,
         type,
         is_required: isRequired,
+        allow_multiple: allowMultiple,
         options: options ? JSON.stringify(options) : undefined, // Convert options array to JSON string
         data_type: type?.toLowerCase() ?? "", // Maintain backwards compatibility
         feedback_id,

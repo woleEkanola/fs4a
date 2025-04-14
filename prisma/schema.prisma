@@ -202,7 +202,7 @@ model Questions {
   name          String    // question text
   type          String? // "multiple_choice", "text", "number", "boolean"
   is_required   Boolean   @default(false)
-  allow_multiple   Boolean   @default(false)
+  allow_multiple   Boolean?   @default(false)
   options       Json?     // store multiple choice options as JSON array
   data_type     String    // keeping for backward compatibility if needed
   description   String?

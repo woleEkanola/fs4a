@@ -1,41 +1,27 @@
 "use client"
 
-// import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useFieldArray, useForm } from "react-hook-form"
-import { Trash2 } from 'lucide-react'
+import { Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
-import { QuestionSchema, questionSchema } from "@/lib/models/validation-schema"
+import { type QuestionSchema, questionSchema } from "@/lib/models/validation-schema"
 import { createQuestion } from "@/lib/api-calls"
 import { useToast } from "./ui/use-toast"
 import { useQueryClient } from "@tanstack/react-query"
-import { z } from "zod"
+import type { z } from "zod"
 import { QUERY_KEY } from "@/lib/rbac"
 
 interface LineFormProps {
-  test_id: string;
+  test_id: string
 }
 
-export default function QuestionBuilder({test_id}: LineFormProps) {
+export default function QuestionBuilder({ test_id }: LineFormProps) {
   const form = useForm<QuestionSchema>({
     resolver: zodResolver(questionSchema),
     defaultValues: {
@@ -43,8 +29,8 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
       feedback_id: test_id,
       type: "text",
       isRequired: false,
-      options: [
-      ],
+      allowMultiple: false, // Add default value for allowMultiple
+      options: [],
     },
   })
 
@@ -54,41 +40,41 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
   })
 
   const questionType = form.watch("type")
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  type TFormData = z.infer<typeof questionSchema>;
+  const { toast } = useToast()
+  const queryClient = useQueryClient()
+  type TFormData = z.infer<typeof questionSchema>
 
   const onSubmit = async (input: TFormData) => {
-    const { data, error, validationErrors } = await createQuestion(input);
+    const { data, error, validationErrors } = await createQuestion(input)
 
     if (data) {
       toast({
         variant: "default",
         description: "Question created successfully!",
-        title: "Success"
-      });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_FEEDBACK] });
-      form.reset();
+        title: "Success",
+      })
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_FEEDBACK] })
+      form.reset()
     } else {
-      console.error("Failed to Create Question", error);
+      console.error("Failed to Create Question", error)
 
       toast({
         variant: "destructive",
         title: "Error",
         description: "Failed to create Question.",
-      });
+      })
     }
 
     if (validationErrors?.length) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: validationErrors[0].message
-      });
+        description: validationErrors[0].message,
+      })
 
-      return;
+      return
     }
-  };
+  }
 
   return (
     <div className="w-full border-none mt-8 mx-auto">
@@ -118,10 +104,7 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Question Type</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select question type" />
@@ -179,6 +162,23 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
                 </div>
               )}
 
+              {/* Allow Multiple Answers Toggle (only for multiple choice questions) */}
+              {questionType === "multiple_choice" && (
+                <FormField
+                  control={form.control}
+                  name="allowMultiple"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center justify-between">
+                      <FormLabel>Allow Multiple Answers</FormLabel>
+                      <FormControl>
+                        <Switch checked={field.value} onCheckedChange={field.onChange} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
               {/* Required Toggle */}
               <FormField
                 control={form.control}
@@ -187,10 +187,7 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
                   <FormItem className="flex items-center justify-between">
                     <FormLabel>Required Question</FormLabel>
                     <FormControl>
-                      <Switch
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
+                      <Switch checked={field.value} onCheckedChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -205,59 +202,6 @@ export default function QuestionBuilder({test_id}: LineFormProps) {
           </Card>
         </form>
       </Form>
-
-      {/* Preview Section */}
-      {/* {questionText && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Question Preview</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <p className="font-medium">
-                {questionText}
-                {isRequired && <span className="text-red-500 ml-1">*</span>}
-              </p>
-              {questionType === "multiple_choice" && options && (
-                <div className="space-y-2">
-                  {options.map((option) => (
-                    <div key={option.id} className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="preview"
-                        id={`preview-${option.id}`}
-                        disabled
-                      />
-                      <FormLabel htmlFor={`preview-${option.id}`}>
-                        {option.value || "Empty option"}
-                      </FormLabel>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {questionType === "text" && (
-                <Input disabled placeholder="Text answer" />
-              )}
-              {questionType === "number" && (
-                <Input type="number" disabled placeholder="Number answer" />
-              )}
-              {questionType === "boolean" && (
-                <div className="flex gap-4">
-                  <div className="flex items-center gap-2">
-                    <input type="radio" name="preview-bool" id="preview-yes" disabled />
-                    <FormLabel htmlFor="preview-yes">Yes</FormLabel>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <input type="radio" name="preview-bool" id="preview-no" disabled />
-                    <FormLabel htmlFor="preview-no">No</FormLabel>
-                  </div>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      )} */}
     </div>
   )
 }
-

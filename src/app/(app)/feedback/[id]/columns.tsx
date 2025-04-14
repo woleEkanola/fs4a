@@ -9,15 +9,32 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { ColumnDef } from "@tanstack/react-table";
 import FormatDate from "@/components/FormatDate";
 import React from "react";
-import { ILine, IQuestion } from "@/lib/models/models";
+import { IEditQuestion, ILine, IQuestion } from "@/lib/models/models";
 import { toast } from "@/components/ui/use-toast";
 import { deleteLine, deleteQuestion } from "@/lib/api-calls";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
+import QuestionEditor from "@/components/EditQuestion";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 
 export type LineProps = {
   name: string;
@@ -26,7 +43,7 @@ export type LineProps = {
 };
 
 interface DeleteProps {
-  line: IQuestion;
+  line: IEditQuestion;
 }
 
 const HandleDelete = ({ line }: DeleteProps) => {
@@ -61,7 +78,7 @@ const HandleDelete = ({ line }: DeleteProps) => {
 
   return (
     <Dialog>
-      <DialogTrigger className="rounded-sm h-[40px] w-fit bg-red-600 hover:bg-red-500 text-white text-x flex items-center justify-center gap-2 cursor-pointer px-3 shadow-lg hover:shadow-none">
+      <DialogTrigger className="text-sm mx-2 my-2 cursor-pointer hover:font-semibold">
         Delete
       </DialogTrigger>
       <DialogContent>
@@ -93,7 +110,7 @@ const HandleDelete = ({ line }: DeleteProps) => {
   );
 };
 
-export const questionColumns: ColumnDef<IQuestion>[] = [
+export const questionColumns: ColumnDef<IEditQuestion>[] = [
   {
     accessorKey: "name",
     header: "Name",
@@ -115,7 +132,39 @@ export const questionColumns: ColumnDef<IQuestion>[] = [
 
       return (
         <div className="flex gap-4">
-          <HandleDelete line={line} />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <DotsHorizontalIcon className="h-4 w-4 cursor-pointer" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Sheet>
+                  <SheetTrigger
+                    asChild
+                    className="text-sm mx-2 my-2 cursor-pointer hover:font-semibold"
+                  >
+                    <div>Edit</div>
+                  </SheetTrigger>
+                  <SheetContent className="w-1/3 overflow-y-scroll">
+                    <SheetHeader className="flex text-start mb-5">
+                      <SheetTitle className="text-2xl">Edit Question</SheetTitle>
+                    </SheetHeader>
+                    <QuestionEditor
+                     question={line}
+                    />
+                  </SheetContent>
+                </Sheet>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <HandleDelete line={line} />
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       );
     },

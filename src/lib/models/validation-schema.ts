@@ -152,6 +152,7 @@ export const questionSchema = z.object({
   feedback_id: z.string(),
   description: z.string().optional(),
   isRequired: z.boolean().default(false),
+  allowMultiple: z.boolean().default(false),
   options: z.array(
     z.object({
       id: z.string(),

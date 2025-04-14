@@ -41,7 +41,9 @@ export async function DELETE (
 export async function POST (req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
-    const feedback = await prisma.feedback.findFirst({ where: { id: id }, include: { questions: true } });
+    const feedback = await prisma.feedback.findFirst({ where: { id: id }, include: { questions: {orderBy: {
+      created_at: 'desc', // or 'desc' if you want newest first
+    },} } });
 
     return NextResponse.json(feedback);
   } catch (error) {

@@ -50,7 +50,7 @@ export interface ITest extends IBase {
 export interface IFeedback extends IBase {
   name: string;
   description: string;
-  questions: IQuestion[];
+  questions: IEditQuestion[];
 }
 
 export interface ILine extends IBase {
@@ -72,6 +72,19 @@ export interface IQuestion extends IBase {
   description: string;
   data_type: string;
   feedback_id: string;
+}
+
+export interface IEditQuestion {
+  id: string
+  name: string
+  type?: string
+  is_required: boolean
+  options?: string // JSON string of options
+  data_type: string
+  feedback_id: string
+  description?: string
+  created_at: string
+  updated_at: string
 }
 
 export interface IResult extends IBase {

@@ -10,7 +10,7 @@ const HeroPage = () => {
 
       <div className="flex-1 w-full md:w-[45%] md:h[25%] h-96 relative">
         <Image
-          src="/truq.png"
+          src="/catfish-aqua.jpg"
           alt="Aquaponics"
           layout="fill"
           objectFit="cover"

@@ -10,12 +10,12 @@ const HeroVegetation = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start space-y-10 md:space-y-0 md:space-x-10">
       <div className="md:w-1/3 flex justify-center">
           <Image
-            src="/fs4anew.jpg"
+            src="/vegetable-aqua.jpg"
             alt="Aquaponics"
-            width={300}
-            height={300}
+            width={400}
+            height={400}
             objectFit="cover"
-            className=""
+            className="rounded-lg shadow-lg w-full max-w-2xl"
             />
         </div>
         <div className="md:w-2/3">

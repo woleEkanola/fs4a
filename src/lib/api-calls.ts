@@ -289,3 +289,12 @@ export const updateLine = async (id: string, data: z.infer<typeof updateLineSche
     body: JSON.stringify(data),
   }));
 };
+
+export const getProductFeedbackResponses = async (productId: string): Promise<IApiResponse<{
+  questions: any[];
+  responses: any[];
+}>> => {
+  return handleApiCalls(await fetch(process.env.NEXT_PUBLIC_BROWSER_URL + `/api/feedbackResponse/product/${productId}`, { 
+    method: "GET" 
+  }));
+};

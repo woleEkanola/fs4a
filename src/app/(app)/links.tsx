@@ -1,6 +1,6 @@
 // NB: Do not add "use client" to this file if you want to build links
 // using server side session data like user roles or permissions
-import { LuLayoutDashboard, LuBackpack, LuLayers, LuTestTubes, LuSave, LuHome, LuMegaphone } from "react-icons/lu";
+import { LuLayoutDashboard, LuBackpack, LuLayers, LuTestTubes, LuSave, LuHome, LuMegaphone, LuMessageSquare } from "react-icons/lu";
 
 export const links = [
   {
@@ -22,6 +22,11 @@ export const links = [
     name: "Feedback",
     url: "/feedback",
     icon: <LuMegaphone className="size-5 mr-2" />
+  },
+  {
+    name: "Responses",
+    url: "/responses",
+    icon: <LuMessageSquare className="size-5 mr-2" />
   },
 ];
 

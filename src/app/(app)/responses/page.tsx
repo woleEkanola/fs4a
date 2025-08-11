@@ -59,16 +59,46 @@ export default function ResponsesPage() {
 
   const formatValue = (value: string, questionType?: string) => {
     if (!value) return '-';
-    
     if (questionType === 'boolean') {
       return value === 'true' ? 'Yes' : 'No';
     }
-    
     if (questionType === 'number') {
       return value;
     }
-    
     return value;
+  };
+
+  // CSV helpers
+  const toCsvValue = (val: unknown) => {
+    const str = String(val ?? '');
+    return /[",\n]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
+  };
+
+  const handleDownloadCsv = () => {
+    if (!responseData || !selectedProductData) return;
+
+    const headers = ['#', 'Batch', ...responseData.questions.map((q: any) => q.name), 'Date'];
+    const rows = responseData.responses.map((r: any, idx: number) => {
+      const values = responseData.questions.map((q: any) => formatValue(r[q.id], q.type));
+      return [
+        idx + 1,
+        r.batch_name,
+        ...values,
+        format(new Date(r.created_at), 'yyyy-MM-dd HH:mm:ss')
+      ];
+    });
+
+    const csv = [headers, ...rows]
+      .map((row) => row.map(toCsvValue).join(','))
+      .join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${selectedProductData.name}-responses.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const selectedProductData = products.find(p => p.id === selectedProduct);
@@ -115,9 +145,19 @@ export default function ResponsesPage() {
             <CardTitle className="flex items-center justify-between">
               <span>{selectedProductData.name} - Feedback Responses</span>
               {responseData && (
-                <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                  {responseData.responses.length} responses
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                    {responseData.responses.length} responses
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleDownloadCsv}
+                    disabled={loading || !responseData.responses.length}
+                    className="text-sm bg-emerald-600 text-white px-3 py-1 rounded hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Download CSV
+                  </button>
+                </div>
               )}
             </CardTitle>
           </CardHeader>
@@ -131,9 +171,8 @@ export default function ResponsesPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
+                      <TableHead>#</TableHead>
                       <TableHead>Batch</TableHead>
-                      <TableHead>Feedback</TableHead>
-                      <TableHead>Date</TableHead>
                       {responseData.questions.map((question) => (
                         <TableHead key={question.id} className="min-w-[200px]">
                           <div className="flex flex-col">
@@ -144,32 +183,28 @@ export default function ResponsesPage() {
                           </div>
                         </TableHead>
                       ))}
+                      <TableHead>Date</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {responseData.responses.map((response, index) => (
                       <TableRow key={index}>
+                        <TableCell className="font-medium">{index + 1}</TableCell>
                         <TableCell className="font-medium">
                           {response.batch_name}
-                        </TableCell>
-                        <TableCell>{response.feedback_name}</TableCell>
-                        <TableCell>
-                          {format(new Date(response.created_at), 'MMM dd, yyyy')}
                         </TableCell>
                         {responseData.questions.map((question) => (
                           <TableCell key={question.id}>
                             <div className="space-y-1">
                               <div className="font-medium">
-                                {formatValue(response[`question_${question.id}`], question.type)}
+                                {formatValue(response[question.id], question.type)}
                               </div>
-                              {response[`comment_${question.id}`] && (
-                                <div className="text-xs text-gray-500 bg-gray-50 p-2 rounded">
-                                  {response[`comment_${question.id}`]}
-                                </div>
-                              )}
                             </div>
                           </TableCell>
                         ))}
+                        <TableCell>
+                          {format(new Date(response.created_at), 'MMM dd, yyyy')}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

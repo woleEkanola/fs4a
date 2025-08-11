@@ -19,6 +19,10 @@ export default function ResponsesPage() {
   const [responseData, setResponseData] = useState<FeedbackResponseData | null>(null);
   const [loading, setLoading] = useState(false);
 
+  // pagination state
+  const [pageSize, setPageSize] = useState<string>('10'); // '10' | '25' | '50' | '100' | 'ALL'
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -26,8 +30,21 @@ export default function ResponsesPage() {
   useEffect(() => {
     if (selectedProduct) {
       fetchProductResponses(selectedProduct);
+      setCurrentPage(1);
     }
   }, [selectedProduct]);
+
+  // Clamp current page when page size or data changes
+  useEffect(() => {
+    const total = responseData?.responses.length ?? 0;
+    if (pageSize === 'ALL') {
+      if (currentPage !== 1) setCurrentPage(1);
+      return;
+    }
+    const np = parseInt(pageSize, 10) || 10;
+    const maxPage = Math.max(1, Math.ceil(total / np));
+    if (currentPage > maxPage) setCurrentPage(maxPage);
+  }, [pageSize, responseData?.responses.length]);
 
   const fetchProducts = async () => {
     try {
@@ -103,6 +120,18 @@ export default function ResponsesPage() {
 
   const selectedProductData = products.find(p => p.id === selectedProduct);
 
+  const totalRecords = responseData?.responses.length ?? 0;
+  const numericPageSize = pageSize === 'ALL' ? totalRecords || 1 : (parseInt(pageSize, 10) || 10);
+  const totalPages = pageSize === 'ALL' ? 1 : Math.max(1, Math.ceil(totalRecords / numericPageSize));
+
+  const paginatedResponses = React.useMemo(() => {
+    if (!responseData) return [] as any[];
+    if (pageSize === 'ALL') return responseData.responses;
+    const np = parseInt(pageSize, 10) || 10;
+    const start = (currentPage - 1) * np;
+    return responseData.responses.slice(start, start + np);
+  }, [responseData, pageSize, currentPage]);
+
   if (products.length === 0) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -168,6 +197,58 @@ export default function ResponsesPage() {
               </div>
             ) : responseData && responseData.responses.length > 0 ? (
               <div className="overflow-x-auto">
+                {/* Pagination controls */}
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-600">Rows per page:</span>
+                    <Select value={pageSize} onValueChange={(v) => setPageSize(v)}>
+                      <SelectTrigger className="w-[100px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="10">10</SelectItem>
+                        <SelectItem value="25">25</SelectItem>
+                        <SelectItem value="50">50</SelectItem>
+                        <SelectItem value="100">100</SelectItem>
+                        <SelectItem value="ALL">All</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <button
+                      className="px-2 py-1 rounded border hover:bg-gray-50 disabled:opacity-50"
+                      onClick={() => setCurrentPage(1)}
+                      disabled={pageSize === 'ALL' || currentPage <= 1}
+                    >
+                      « First
+                    </button>
+                    <button
+                      className="px-2 py-1 rounded border hover:bg-gray-50 disabled:opacity-50"
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      disabled={pageSize === 'ALL' || currentPage <= 1}
+                    >
+                      ‹ Prev
+                    </button>
+                    <span>
+                      Page {pageSize === 'ALL' ? 1 : currentPage} of {totalPages}
+                    </span>
+                    <button
+                      className="px-2 py-1 rounded border hover:bg-gray-50 disabled:opacity-50"
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      disabled={pageSize === 'ALL' || currentPage >= totalPages}
+                    >
+                      Next ›
+                    </button>
+                    <button
+                      className="px-2 py-1 rounded border hover:bg-gray-50 disabled:opacity-50"
+                      onClick={() => setCurrentPage(totalPages)}
+                      disabled={pageSize === 'ALL' || currentPage >= totalPages}
+                    >
+                      Last »
+                    </button>
+                  </div>
+                </div>
+
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -187,26 +268,29 @@ export default function ResponsesPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {responseData.responses.map((response, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="font-medium">{index + 1}</TableCell>
-                        <TableCell className="font-medium">
-                          {response.batch_name}
-                        </TableCell>
-                        {responseData.questions.map((question) => (
-                          <TableCell key={question.id}>
-                            <div className="space-y-1">
-                              <div className="font-medium">
-                                {formatValue(response[question.id], question.type)}
-                              </div>
-                            </div>
+                    {paginatedResponses.map((response, index) => {
+                      const globalIndex = pageSize === 'ALL' ? index : (index + 1 + ((currentPage - 1) * numericPageSize)) - 1;
+                      return (
+                        <TableRow key={globalIndex}>
+                          <TableCell className="font-medium">{globalIndex + 1}</TableCell>
+                          <TableCell className="font-medium">
+                            {response.batch_name}
                           </TableCell>
-                        ))}
-                        <TableCell>
-                          {format(new Date(response.created_at), 'MMM dd, yyyy')}
-                        </TableCell>
-                      </TableRow>
-                    ))}
+                          {responseData.questions.map((question) => (
+                            <TableCell key={question.id}>
+                              <div className="space-y-1">
+                                <div className="font-medium">
+                                  {formatValue(response[question.id], question.type)}
+                                </div>
+                              </div>
+                            </TableCell>
+                          ))}
+                          <TableCell>
+                            {format(new Date(response.created_at), 'MMM dd, yyyy')}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
                   </TableBody>
                 </Table>
               </div>

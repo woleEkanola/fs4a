@@ -25,19 +25,43 @@ import { ILine } from "@/lib/models/models";
 
 interface LineFormProps {
   line: ILine;
+  onSuccess?: () => void;
 }
 
-const UpdateLineForm = (props: LineFormProps) => {
+const UpdateLineForm = ({ line, onSuccess }: LineFormProps) => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [multi, setMulti] = useState("")
+  const [multi, setMulti] = useState(line.data_type)
 
             type TFormData = z.infer<typeof updateLineSchema>;
 
-            const form = useForm<TFormData>({ resolver: zodResolver(updateLineSchema), defaultValues: {name: props.line.name, description: props.line.description, data_type: props.line.data_type, priority_level: props.line.priority_level} });
+            const form = useForm<TFormData>({ 
+              resolver: zodResolver(updateLineSchema), 
+              defaultValues: {
+                name: line.name, 
+                description: line.description, 
+                data_type: line.data_type, 
+                priority_level: line.priority_level,
+                intl_threshold: line.intl_threshold,
+                options: line.options || "",
+                good: line.good || "",
+                bad: line.bad || "",
+                great: line.great || ""
+              } 
+            });
 
             const onSubmit = async (input: TFormData) => {
-              const { data, error, validationErrors } = await updateLine(props.line.id, input);
+              // Clean the input data to handle null and empty string values
+              const cleanedInput = {
+                ...input,
+                options: input.options?.trim() || undefined,
+                good: input.good?.trim() || undefined,
+                bad: input.bad?.trim() || undefined,
+                great: input.great?.trim() || undefined,
+                intl_threshold: input.intl_threshold || undefined,
+              };
+              
+              const { data, error, validationErrors } = await updateLine(line.id, cleanedInput);
 
               if (data) {
                 toast({
@@ -45,8 +69,23 @@ const UpdateLineForm = (props: LineFormProps) => {
                   description: "Line updated successfully!",
                   title: "Success"
                 });
+                // Invalidate both queries for immediate updates
                 queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_TEST_LINES] });
-                form.reset();
+                queryClient.invalidateQueries({ queryKey: [QUERY_KEY.GET_SINGLE_TEST] });
+                // Reset form with updated values
+                form.reset({
+                  name: cleanedInput.name,
+                  description: cleanedInput.description,
+                  data_type: cleanedInput.data_type,
+                  priority_level: cleanedInput.priority_level,
+                  intl_threshold: cleanedInput.intl_threshold,
+                  options: cleanedInput.options,
+                  good: cleanedInput.good,
+                  bad: cleanedInput.bad,
+                  great: cleanedInput.great
+                });
+                // Call onSuccess callback if provided
+                onSuccess?.();
               } else {
                 console.error("Failed to update Line", error);
 
@@ -73,11 +112,10 @@ const UpdateLineForm = (props: LineFormProps) => {
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit, (error) => console.error(error))} className="form mt-5">
                     <div className="flex flex-col gap-4 items-cente">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        defaultValue={props.line.name}
-                        render={({ field }) => (
+                                             <FormField
+                         control={form.control}
+                         name="name"
+                         render={({ field }) => (
                           <FormItem
                             className="w-full">
                             <FormLabel> Line Name </FormLabel>
@@ -94,7 +132,7 @@ const UpdateLineForm = (props: LineFormProps) => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel> Select Data Type </FormLabel>
-                            <Select onValueChange={(value)=>{field.onChange(value); setMulti(value)}} defaultValue={field.value as string}>
+                            <Select onValueChange={(value)=>{field.onChange(value); setMulti(value)}} value={field.value as string}>
                               <FormControl>
                                 <SelectTrigger>
                                   <SelectValue placeholder="Choose a Data Type" />
@@ -113,10 +151,10 @@ const UpdateLineForm = (props: LineFormProps) => {
                       />
                       {multi === "multiOptions" && 
                        <div>
-                         <FormField
-                         control={form.control}
-                         name="options"
-                         render={({ field }) => (
+                                                   <FormField
+                          control={form.control}
+                          name="options"
+                          render={({ field }) => (
                            <FormItem
                              className="w-full">
                              <FormLabel> Options </FormLabel>
@@ -228,7 +266,7 @@ const UpdateLineForm = (props: LineFormProps) => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel> Select Priority Level </FormLabel>
-                            <Select onValueChange={(value)=>{field.onChange(value);}}>
+                            <Select onValueChange={(value)=>{field.onChange(value);}} value={field.value?.toString()}>
                               <FormControl>
                                 <SelectTrigger>
                                   <SelectValue placeholder="Choose a Data Type" />

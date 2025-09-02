@@ -32,6 +32,7 @@ export async function PATCH (
       name: validation.data.name,
       description: validation.data.description,
       data_type: validation.data.data_type,
+      intl_threshold: validation.data.intl_threshold,
       priority_level: validation.data.priority_level
      } 
     });

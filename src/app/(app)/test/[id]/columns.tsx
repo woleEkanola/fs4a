@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY } from "@/lib/rbac";
 import UpdateLineForm from "@/components/UpdateLineForm";
+import { useState } from "react";
 
 export type LineProps = {
   name: string;
@@ -120,11 +121,12 @@ export const columns: ColumnDef<ILine>[] = [
     header: "Actions",
     cell: ({ row }) => {
       const line = row.original;
+      const [isSheetOpen, setIsSheetOpen] = useState(false);
 
       return (
         <div className="flex gap-4">
           
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                   <SheetTrigger
                     asChild
                     className="bg-blue-500 text-white p-3 rounded-sm hover:bg-blue-400"
@@ -136,7 +138,8 @@ export const columns: ColumnDef<ILine>[] = [
                       <SheetTitle className="text-2xl">Edit Line</SheetTitle>
                     </SheetHeader>
                     <UpdateLineForm
-                    line={line}
+                      line={line}
+                      onSuccess={() => setIsSheetOpen(false)}
                     />
                   </SheetContent>
                 </Sheet>

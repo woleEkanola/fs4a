@@ -92,7 +92,9 @@ const CatfishConventionalAquaculture = ()=> {
             const batchResult = data.batch.find(b => b.latest);
   
             if (!batchResult) {
-              throw new Error("Batch result not found");
+              // No latest batch found, set empty results
+              setRes({totalTest: 0, passedTest: 0});
+              return;
             }
           
             // const totalTest = batchResult.result.reduce((sum, line) => sum + (line.line.priority_level), 0)
@@ -124,17 +126,35 @@ const CatfishConventionalAquaculture = ()=> {
       <div style={{backgroundColor: "#007B51", height: "55px"}} />
       <HeroConvention/>
    
-      <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={product?.batch.find((prod) => prod.latest)?.created_at!} /> </h2>
-      {res?.totalTest as number > 0 ? <div>
-        <div>
-          <ResultBars passedTests={res?.passedTest as number} totalTests={res?.totalTest as number}/>
+      {lastestBatch ? (
+        <>
+          <h2 style={{ paddingInline: "10px", boxShadow: "1px 1px 2px #ccc", paddingBlock: "25px", fontWeight: "bold",  marginBlock: "30px" }} >Batch Date: <FormatDate date={lastestBatch.created_at} /> </h2>
+          {res?.totalTest as number > 0 ? (
+            <div>
+              <div>
+                <ResultBars passedTests={res?.passedTest as number} totalTests={res?.totalTest as number}/>
+              </div>
+              <div className="my-3 italic">
+                Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8 text-gray-600">
+              <p className="text-lg font-medium">No test results available for this batch</p>
+              <p className="text-sm mt-2">Tests need to be conducted to generate results</p>
+            </div>
+          )}
+          {feedback.find(f => f.latest) && (
+            <QuestionnairePrompt feedback={feedback.find(f => f.latest)!} batch_id={lastestBatch.id} product_id={product.id} />
+          )}
+        </>
+      ) : (
+        <div className="text-center py-12 text-gray-600">
+          <p className="text-xl font-medium mb-2">No Results Available</p>
+          <p className="text-base">This product doesn't have any test batches yet.</p>
+          <p className="text-sm mt-2 text-gray-500">Please create a batch and conduct tests to see results.</p>
         </div>
-        <div className="my-3 italic">
-        Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
-        </div>
-      </div> : <div>No results</div>}
-        
-        {lastestBatch?.id && <QuestionnairePrompt feedback={feedback.find(f => f.latest)!} batch_id={lastestBatch?.id as string} product_id={product.id} />}
+      )}
 
         </section>
     )

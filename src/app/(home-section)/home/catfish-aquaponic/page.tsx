@@ -137,7 +137,7 @@ const CatFishAquaponic = ()=> {
                 <ResultBars passedTests={res?.passedTest as number} totalTests={res?.totalTest as number} />
               </div>
               <div className="my-3 italic">
-                Summary: {res?.passedTest === res?.totalTest ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
+                Summary: {(res?.passedTest ?? 0) >= 3 ? <span>This product is good for consumption</span> : <span>This product is bad for consumption</span>}
               </div>
             </div>
           ) : (

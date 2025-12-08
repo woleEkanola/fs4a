@@ -51,7 +51,7 @@ const Navbar = () => {
       
       
       <div className='flex-shrink-0'>
-        
+        <img src="/FS4AFRICA_LOGO-small.png" alt="fs4a-Logo" width={120} height={120} />
       </div>
       
       <div className='hidden sm:flex flex-1 justify-center items-center gap-2 text-xs sm:gap-4 md:text-sm md:gap-6 lg:gap-8'>

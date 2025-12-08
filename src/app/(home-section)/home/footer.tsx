@@ -2,12 +2,13 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { FaCalendarAlt, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+import { FaCalendarAlt, FaFacebook, FaInstagram, FaLinkedinIn, FaTwitter, FaYoutube } from "react-icons/fa";
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 const Footer = () => {
   return (
+    <div>
     <div className='bg-[#0d3c00] py-8 px-6 md:px-12 lg:px-24'>
       <div className='flex flex-col md:flex-row justify-between gap-8'>
        
@@ -22,13 +23,19 @@ const Footer = () => {
         <FaInstagram color="white" size={20}  />
 
           </Link>
-          <Link href="https://www.linkedin.com/company/aglobe-development-center/posts/?feedView=all">
+          <Link href="https://www.facebook.com/fs4africa">
+        <FaFacebook color="white" size={20}  />
+          </Link>
+          <Link href="https://www.linkedin.com/company/foodsafety4africa/">
         <FaLinkedinIn color="white" size={20}  />
 
           </Link>
-          <Link href="https://www.x.com/aglobedc">
+          <Link href="https://x.com/fs4africa">
             <Image src={"/Twitter-X-White-Logo-PNG.png"} className='' alt='x-logo' width={18} height={18} />
           
+          </Link>
+          <Link href="https://www.youtube.com/channel/UCPp6BNYLsSEWhkOszyv50GQ">
+        <FaYoutube color="white" size={20}  />
           </Link>
          
         </div>
@@ -65,7 +72,18 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      
     </div>
+    <div className='flex flex-col md:flex-row gap-8 bg-black text-white p-6'>
+        <div>
+    <img src="/eu-flag.png" alt="European Union Flag" />
+        </div>
+
+        <div>
+          <p>Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
+        </div>
+      </div>
+      </div>
   )
 }
 
